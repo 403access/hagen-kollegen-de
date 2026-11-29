@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node (tooling only; the website itself has no build step)
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Lighthouse / test artefacts
+.lighthouseci/
+*.lighthouse.report.html
+
+# Local env
+.env
+.env.local
+
+# Exports that must never be committed
+exports/*.pdf
