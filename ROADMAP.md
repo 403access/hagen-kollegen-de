@@ -144,6 +144,8 @@ These block go-live and are owned by the firm.
 ## Phase 8 — Go-live ⬜
 
 1. Deploy to a staging host, run the full checklist, get written sign-off.
+   → **done**: noindex preview at
+   <https://403access.github.io/hagen-kollegen-de/> (see `05-…` §6a)
 2. Lower DNS TTL to 300 s **48 h before** cut-over.
 3. Deploy, switch DNS/`DocumentRoot`, activate 301 map.
 4. Verify: HTTPS, HSTS, redirects, forms, mail, sitemap submission.

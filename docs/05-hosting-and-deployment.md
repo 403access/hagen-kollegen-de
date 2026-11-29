@@ -207,6 +207,43 @@ Rules:
 
 ---
 
+## 6a. Preview deployment on GitHub Pages (noindex)
+
+A clickable preview is published from this repository, so the firm can review
+the site before anything touches the production host or the DNS.
+
+| | |
+| --- | --- |
+| **URL** | <https://403access.github.io/hagen-kollegen-de/> |
+| **Source** | `site/`, built by `scripts/build-pages.mjs` |
+| **Workflow** | `.github/workflows/deploy-pages.yml` (push to `main`, or manual dispatch) |
+| **Indexing** | **disabled** — `<meta name="robots" content="noindex, nofollow">` on all 17 pages, no sitemap, no sitemap entry in `robots.txt` |
+| **Canonical** | still `https://hagen-kollegen.de/…`, i.e. search engines are told where the real page is |
+| **Search Console** | not submitted, never will be |
+
+How the preview build differs from production:
+
+1. It injects `noindex, nofollow` (and the same for Googlebot) into every page.
+2. It prefixes root-absolute URLs with `/<repository>/`, because a GitHub Pages
+   project site is served from a sub-path. Without this, CSS and images 404.
+3. It ships a staging `robots.txt` that *allows* crawling — deliberately, so
+   crawlers can actually read the `noindex`. Blocking crawling in `robots.txt`
+   would hide the `noindex` and allow URL-only indexing.
+4. It drops `sitemap.xml` and `.nojekyll`s the output.
+5. The workflow asserts that the number of `noindex` pages equals the number of
+   HTML pages before it publishes.
+
+Notes:
+
+* The preview URL is public (GitHub Pages cannot do basic auth on a free plan).
+  It is protected only by being unlinked and `noindex`. Do not put confidential
+  content into it — and do not fill in the legal placeholders until go-live.
+* To remove the preview: Settings → Pages → unpublish, or delete the workflow
+  and the `gh-pages` environment. The production runbook below is unaffected.
+* To promote this pipeline to production (only if the firm wants to host on
+  GitHub): add a `CNAME` with the real domain, run the build without
+  `BASE_PATH`, remove the noindex injection, and keep the canonical URLs.
+
 ## 7. Deployment runbook
 
 ### 7.1 Preconditions

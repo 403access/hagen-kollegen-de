@@ -30,10 +30,21 @@ they go to the firm. Working documents are in English.
 
 ## Preview the site
 
+**Online preview (noindex, not the live site):**
+<https://403access.github.io/hagen-kollegen-de/>
+
+It is built from `site/` by `scripts/build-pages.mjs`, which injects
+`noindex, nofollow` on every page, ships no sitemap and rewrites URLs for the
+`/<repository>/` sub-path. Details in
+[`docs/05-hosting-and-deployment.md`](docs/05-hosting-and-deployment.md) §6a.
+
 ```bash
-# any static file server works; Python is the only requirement
+# local preview
 cd site && python3 -m http.server 8080
 # → http://localhost:8080
+
+# build exactly what GitHub Pages serves
+BASE_PATH=/hagen-kollegen-de OUT_DIR=/tmp/preview node scripts/build-pages.mjs
 ```
 
 `file://` also works for most pages, but absolute paths (`/assets/...`) need a
