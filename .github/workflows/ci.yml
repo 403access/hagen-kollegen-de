@@ -32,6 +32,9 @@ jobs:
       - name: Content, SEO and internal link checks
         run: node scripts/check.mjs
 
+      - name: Redirect targets
+        run: node scripts/check-redirects.mjs
+
       - name: HTML validation
         run: npx html-validate "site/**/*.html"
 
