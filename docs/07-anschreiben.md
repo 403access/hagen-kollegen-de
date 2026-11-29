@@ -1,0 +1,66 @@
+# Anschreiben (Erstkontakt per E-Mail)
+
+**An:** info@hagen-kollegen.de (alternativ: direkte Adresse von Dr. Hagen)
+**Betreff:** Ihre Website auf dem Smartphone – ein konkreter Befund
+
+---
+
+Sehr geehrter Herr Dr. Hagen,
+
+ich bin [Name], [Funktion] aus [Ort] und beschäftige mich mit Websites für
+Kanzleien. Ich habe mir hagen-kollegen.de angesehen – nicht, um Ihnen zu
+erzählen, dass sie „alt" ist, sondern weil mir drei Dinge aufgefallen sind, die
+sich konkret auf Mandate auswirken:
+
+* **Auf dem Smartphone ist die Seite nicht lesbar.** Es fehlt die
+  Viewport-Angabe, das Layout ist eine feste 590-Pixel-Tabelle. Inhalte werden
+  rechts abgeschnitten – bei einem großen Teil Ihrer Besucher.
+* **Google findet die Kanzlei praktisch nicht.** Die Startseite besteht aus
+  einem Frameset ohne Text. Für „Rechtsanwalt Ulm" oder „Baurecht Ulm" gibt es
+  keine Seite, die ranken könnte.
+* **Das Impressum ist nicht auf dem Stand der Zeit.** Es nennt keine Rechtsform
+  und keine Vertretungsberechtigten, verweist auf die seit 2004 aufgehobene
+  BRAGO und enthält eine USt-IdNr. in einem Format, das das Finanzamt nicht
+  vergibt.
+
+Das sind keine Designfragen, sondern Punkte, die Anfragen kosten und im
+Impressum abmahnfähig sind.
+
+Ich habe eine **einseitige Zusammenfassung** mit den Befunden und den
+Lighthouse-Messwerten vorbereitet. Darf ich sie Ihnen schicken? Oder wir
+sprechen 15 Minuten – dann zeige ich Ihnen die Stellen direkt im Browser.
+
+Mit freundlichen Grüßen
+[Name]
+[Telefon] · [E-Mail] · [Website]
+
+---
+
+## Hinweise zum Versand
+
+* **Zielperson:** Dr. Othmar Hagen als Seniorpartner. Alternativ Peter
+  Schneider. Nicht an alle drei gleichzeitig schreiben.
+* **Zeitpunkt:** Dienstag bis Donnerstag, 8:30–10:30 Uhr. Kanzleien lesen
+  morgens.
+* **Kein Anhang im Erstkontakt.** Der Link auf eine Zusammenfassung oder ein
+  Terminangebot senkt die Zustellbarkeit und wirkt wie Werbung.
+* **Nachfassen:** nach fünf Werktagen, einmal, mit einem neuen Satz Information
+  (z. B. dem mobilen Screenshot), nicht mit „wollte nur nachfragen".
+* **Antwort auf „kein Interesse":** kurz bedanken, anbieten, in einem Jahr
+  wieder zu fragen. Kein Rechtfertigen.
+
+## Kurzvariante für Kontaktformular oder LinkedIn (max. 600 Zeichen)
+
+> Guten Tag Herr Dr. Hagen, ich habe hagen-kollegen.de auf dem Smartphone
+> geöffnet: Die Seite lässt sich nicht seitlich scrollen, Inhalte werden
+> abgeschnitten, und die Startseite enthält keinen Text, den Google indexieren
+> kann. Dazu kommt ein Impressum, das auf die seit 2004 aufgehobene BRAGO
+> verweist. Ich habe das in einer kurzen Analyse zusammengefasst – darf ich sie
+> Ihnen senden? Mit freundlichen Grüßen, [Name], [Telefon]
+
+## Falls die Kanzlei nach dem Preis fragt
+
+Nicht mit einer Zahl einsteigen. Erst den Umfang klären, dann das Angebot
+(`06-angebot.md`) senden. Wenn eine Zahl gefordert wird: „Der Relaunch liegt bei
+7.900 € netto, inklusive Rechtstexten, Weiterleitungen und Übergabe. Die Analyse
+davor ist kostenfrei."
