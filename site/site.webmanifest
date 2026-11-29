@@ -1,0 +1,21 @@
+{
+  "name": "HAGEN-KOLLEGEN Rechtsanwälte",
+  "short_name": "HAGEN-KOLLEGEN",
+  "description": "Rechtsanwälte in Ulm und Günzburg",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#a5121f",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

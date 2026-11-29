@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" role="img" aria-label="HAGEN-KOLLEGEN Rechtsanwälte">
+  <title>HAGEN-KOLLEGEN Rechtsanwälte</title>
+  <g fill="none" stroke="#A5121F" stroke-linejoin="round" transform="translate(0,16) scale(0.98)">
+    <path d="M6 61V43c0-11 5.6-20.4 18-35 12.4 14.6 18 24 18 35v18" stroke-width="2.4"/>
+    <path d="M16.5 61V45.5c0-6.6 3.3-12.2 7.5-17.5 4.2 5.3 7.5 10.9 7.5 17.5V61" stroke-width="1.8"/>
+    <path d="M24 4v52" stroke-width="1.4"/>
+    <path d="M2 61h44" stroke-width="2.4" stroke-linecap="square"/>
+  </g>
+  <text x="66" y="48" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif"
+        font-size="30" font-weight="600" letter-spacing="2.2" fill="#15181C">HAGEN-KOLLEGEN</text>
+  <text x="67" y="72" font-family="Inter, system-ui, sans-serif"
+        font-size="10.5" font-weight="500" letter-spacing="6.2" fill="#4B5158">RECHTSANWÄLTE</text>
+</svg>

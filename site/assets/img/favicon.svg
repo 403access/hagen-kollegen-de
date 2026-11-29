@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="HAGEN-KOLLEGEN">
+  <rect width="32" height="32" rx="3" fill="#A5121F"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linejoin="round">
+    <path d="M8.2 24.5v-8.2c0-3.9 2.1-6.9 7.8-12.6 5.7 5.7 7.8 8.7 7.8 12.6v8.2" stroke-width="1.7"/>
+    <path d="M12.4 24.5v-6.1c0-2.4 1.3-4.5 3.6-6.7 2.3 2.2 3.6 4.3 3.6 6.7v6.1" stroke-width="1.2"/>
+    <path d="M4.5 24.5h23" stroke-width="1.7" stroke-linecap="square"/>
+  </g>
+</svg>
