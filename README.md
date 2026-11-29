@@ -78,7 +78,8 @@ scripts/              local dev + CI checks
 ## Status
 
 Everything that can be built without the firm is complete and committed:
-17 pages, CI green, Lighthouse 99–100, deployment and handover documented.
+17 pages, CI green, Lighthouse 100 across all four categories, deployment and
+handover documented.
 What is open is listed in [`ROADMAP.md`](ROADMAP.md) phase 7 — it is all
 firm-side information (legal data, portraits, sign-offs) plus the go-live
 window.

@@ -23,19 +23,19 @@ locally with `python3 -m http.server` and audited with Lighthouse 12 and
 | `<h1>` elements | 0 | 17 (one per page) | +17 |
 | Structured data blocks | 0 | 17 (`LegalService`, `BreadcrumbList`, `ContactPage`) | +17 |
 | Internal links to practice areas | 0 | 33 | +33 |
-| First-load weight (start page) | ~198 KB (311 KB incl. favicon) | **174 KB** | −12 % / −44 %, with 600 words of content instead of 0 |
+| First-load weight (start page) | ~198 KB (311 KB incl. favicon) | **143 KB** | −28 % / −54 %, with 600 words of content instead of 0 |
 | Requests | 13, one of them a 404 (`CSScriptLib.js`) | 10, all 200 | – |
 | JavaScript | ~14 KB GoLive runtime, dead | **2.9 KB**, all progressive | −79 % |
 | CSS | 0 (inline `<font>`) | 25.6 KB, one file | – |
 | Favicon | **113 KB** | 0.7 KB SVG + 4 KB PNG | −96 % |
 | Third-party requests | 0 | **0** | equal |
 | Cookies | 0 | **0** | equal |
-| Lighthouse Performance (mobile) | not measurable (`NO_FCP`) | **99** | – |
+| Lighthouse Performance (mobile) | not measurable (`NO_FCP`) | **100** | – |
 | Lighthouse Performance (desktop, sub-page) | 100 | **100** | equal |
 | Lighthouse Accessibility | **63** (imprint) | **100** | +37 |
 | Lighthouse Best Practices | 86 | **100** | +14 |
 | Lighthouse SEO | **82** | **100** | +18 |
-| LCP (mobile, throttled) | – | 2.0 s | – |
+| LCP (mobile, throttled) | – | 1.9 s | – |
 | CLS | – | **0** | – |
 | TBT | – | **0 ms** | – |
 | Usable at 390 px width | **no** (fixed 590 px table, clipped) | **yes** (no horizontal overflow) | – |
@@ -70,7 +70,7 @@ than the scores.
 | --- | --- | --- |
 | Viewport | none → browser renders at 980 px | `width=device-width, initial-scale=1` |
 | Layout | fixed 590/611 px tables | CSS grid, fluid from 320 px |
-| Body text | 12 px Arial | 17 px Inter, fluid scale, 66ch measure |
+| Body text | 12 px Arial | 17 px Source Sans 3, fluid scale, 66ch measure |
 | Navigation | 3 image buttons in a 164 px frame | Sticky header, 4 text links + phone + CTA |
 | Phone | plain text | `tel:` link in header, footer, every card |
 | Contact | `mailto:` behind an image | Contact page with form, hours, two offices, directions |
@@ -99,7 +99,7 @@ than the scores.
 | --- | --- | --- |
 | HTML | 0.8–7.8 KB, but no content | 8–14 KB with content |
 | Images | JPEG/GIF, 55 px portraits used at 55 px, 492 px at 55 px | WebP, correct dimensions, lazy below the fold |
-| Fonts | system Arial (fast, but no identity) | 2 self-hosted variable fonts, 99 KB total, preloaded |
+| Fonts | system Arial (fast, but no identity) | 2 self-hosted variable fonts, 61 KB total, preloaded |
 | Compression | none | `mod_deflate` in target config |
 | Caching | `ETag` only | `Cache-Control: max-age=31536000, immutable` for assets |
 | Protocol | HTTP/1.1 | HTTP/2 (target config) |

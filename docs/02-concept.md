@@ -251,7 +251,7 @@ Mobile-first, breakpoints at 40 rem and 56 rem. Print styles included.
 Everything else — FAQ accordions (`<details>`), hover states, layout, icons —
 works without JavaScript.
 
-**Fonts:** Source Serif 4 (headings) and Inter (body), latin subset, woff2,
+**Fonts:** Libre Baskerville (headings) and Source Sans 3 (body), latin subset, woff2,
 `font-display: swap`, `<link rel="preload">` for the two most used weights.
 Self-hosted → no connection to Google, no consent, no layout shift.
 

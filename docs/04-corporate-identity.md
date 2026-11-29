@@ -60,8 +60,9 @@ eyebrow. The `<h1>` stays descriptive for search and for orientation.
         R E C H T S A N W Ä L T E
 ```
 
-* Wordmark set in **Source Serif 4 SemiBold**, upper case, tracking `0.06em`.
-* Subline **Inter Medium**, upper case, tracking `0.28em`, 0.62× the wordmark size.
+* Wordmark set in **Libre Baskerville Bold**, upper case, tracking `0.055em`.
+* Subline **Source Sans 3 Semibold**, upper case, tracking `0.34em`, 0.62× the
+  wordmark size.
 * Mark: a **gothic window / spire** drawn on a 48 × 64 grid, 1.5 px stroke,
   `currentColor`. It abstracts the Minster without copying the engraving, so it
   works at 16 px (favicon) and at 200 px.
@@ -119,11 +120,23 @@ calmer and matches the engraving).
 
 | Role | Family | Weights | Fallback |
 | --- | --- | --- | --- |
-| Display / headings | **Source Serif 4** | 400, 600 | `Georgia, 'Times New Roman', serif` |
-| Interface / body | **Inter** | 400, 600 | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
+| Display / headings | **Libre Baskerville** | 400 (h1/h2, quotes), 700 (h3/h4) | `Georgia, 'Times New Roman', serif` |
+| Interface / body | **Source Sans 3** | 400, 600 | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
 
 Both are SIL Open Font License, self-hosted as `woff2` (latin subset) — no
 connection to Google, no consent banner, no FOIT (`font-display: swap`).
+
+**Why this pairing.** Baskerville is the typeface of statutes, judgments and
+letterpress legal publishing: high stroke contrast, wide capitals, a calm
+rhythm. It reads as institutional rather than editorial, which is exactly the
+register a Kanzlei needs — authoritative, not playful. Source Sans 3 is a
+humanist sans with an unobtrusive, official tone; it keeps 17 px body copy
+neutral and legible without the "product UI" feel of a geometric sans.
+
+**Weight logic.** Baskerville is a text face, not a display face: at large
+sizes it is set in regular (400) so the thick/thin contrast carries the
+authority. Small headings (h3, card titles, table headers) switch to 700 so
+they do not disappear next to the body text.
 
 Scale (fluid, `clamp()`):
 
@@ -132,10 +145,11 @@ Scale (fluid, `clamp()`):
 | `--fs-xs` | 0.8125 rem (13 px) | 1.4 | legal notes, labels |
 | `--fs-sm` | 0.9375 rem (15 px) | 1.55 | captions, meta |
 | `--fs-base` | 1.0625 rem (17 px) | 1.65 | body |
-| `--fs-lg` | 1.25 rem (20 px) | 1.5 | lead paragraph |
-| `--fs-h3` | `clamp(1.25rem, 2vw, 1.5rem)` | 1.25 | card titles |
-| `--fs-h2` | `clamp(1.6rem, 3vw, 2.25rem)` | 1.15 | section titles |
-| `--fs-h1` | `clamp(2.1rem, 5vw, 3.4rem)` | 1.08 | page title |
+| `--fs-lg` | `clamp(1.125rem, 1.6vw, 1.3125rem)` | 1.55 | lead paragraph |
+| `--fs-h3` | `clamp(1.125rem, 1.5vw, 1.3125rem)` | 1.25 | card titles (700) |
+| `--fs-h2` | `clamp(1.5rem, 2.9vw, 2.05rem)` | 1.14 | section titles (400) |
+| `--fs-h1` | `clamp(2.05rem, 4.3vw, 2.95rem)` | 1.14 | page title (400) |
+| `--fs-quote` | `clamp(1.1875rem, 2.2vw, 1.5rem)` | 1.4 | pull quotes (400) |
 
 Rules: body never below 16 px; measure 60–70 characters (`--measure: 66ch`);
 no justified text; no all-caps paragraphs; numbers in tables use
@@ -200,7 +214,7 @@ provable.
 | Asset | Status |
 | --- | --- |
 | `mark.svg`, `logo.svg`, favicons | **New**, created in this project |
-| Wordmark | **New**, set in Source Serif 4 (OFL) |
+| Wordmark | **New**, set in Libre Baskerville (OFL) |
 | Minster engraving | **Existing**, extracted from `turm.jpg`, alpha-masked, cleaned |
 | Portraits | **Existing**, 55–492 px only → placeholders until new photography |
 | Aerial photo | **Existing**, rights to be confirmed, not reused at launch |

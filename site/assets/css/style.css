@@ -20,16 +20,16 @@
   --white: #fff;
 
   /* type */
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
   --fs-lg: clamp(1.125rem, 1.6vw, 1.3125rem);
-  --fs-h3: clamp(1.1875rem, 1.6vw, 1.375rem);
-  --fs-h2: clamp(1.625rem, 3.2vw, 2.25rem);
-  --fs-h1: clamp(2.125rem, 4.6vw, 3.15rem);
-  --fs-quote: clamp(1.25rem, 2.4vw, 1.625rem);
+  --fs-h3: clamp(1.125rem, 1.5vw, 1.3125rem);
+  --fs-h2: clamp(1.5rem, 2.9vw, 2.05rem);
+  --fs-h1: clamp(2.05rem, 4.3vw, 2.95rem);
+  --fs-quote: clamp(1.1875rem, 2.2vw, 1.5rem);
   --measure: 66ch;
 
   /* space */
@@ -74,17 +74,17 @@ button { cursor: pointer; }
 
 /* 3 — Base ---------------------------------------------------------------- */
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
+  font-family: "Libre Baskerville";
+  src: url("../fonts/libre-baskerville-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Inter;
-  src: url("../fonts/inter-latin.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin.woff2") format("woff2");
+  font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
@@ -115,11 +115,17 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  line-height: 1.14;
+  letter-spacing: -0.005em;
   text-wrap: balance;
 }
+
+/* Baskerville is a text face: large display sizes stay regular, smaller
+   headings need weight to hold their own against the body copy. */
+h3, h4 { font-weight: 700; }
 
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
@@ -216,9 +222,9 @@ small { font-size: var(--fs-xs); }
 
 .brand-name {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.0625rem;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  font-size: 1.0313rem;
+  letter-spacing: 0.055em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -560,6 +566,7 @@ small { font-size: var(--fs-xs); }
 
 .quote {
   font-family: var(--font-display);
+  hyphens: manual;
   font-size: var(--fs-quote);
   line-height: 1.4;
   color: var(--ink);
@@ -634,13 +641,14 @@ small { font-size: var(--fs-xs); }
 
 /* 8 — Sections ------------------------------------------------------------ */
 .section-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: end;
-  justify-content: space-between;
-  gap: var(--s-4);
+  gap: var(--s-4) var(--s-10);
   margin-bottom: var(--s-10);
 }
+
+.section-head > .link { justify-self: end; }
 
 .section-head h2 { max-width: 22ch; }
 
@@ -836,6 +844,7 @@ small { font-size: var(--fs-xs); }
 .prose {
   max-width: 46rem;
   font-size: var(--fs-base);
+  hyphens: auto;
 }
 
 .prose > * + * { margin-top: var(--s-4); }
@@ -1172,11 +1181,16 @@ hr {
 
   .footer-legal { flex-direction: column; }
 
-  .section-head { margin-bottom: var(--s-8); }
+  .section-head {
+    grid-template-columns: 1fr;
+    margin-bottom: var(--s-8);
+  }
+
+  .section-head > .link { justify-self: start; }
 }
 
 @media (max-width: 40rem) {
-  .brand-name { font-size: 0.95rem; letter-spacing: 0.07em; }
+  .brand-name { font-size: 0.95rem; letter-spacing: 0.04em; }
   .brand-sub { font-size: 0.5rem; letter-spacing: 0.28em; }
   .brand-mark { width: 1.8rem; height: 2.4rem; }
 
