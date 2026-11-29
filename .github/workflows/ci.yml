@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Content, SEO, accessibility and HTML validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install tooling
+        run: npm install --no-audit --no-fund
+
+      - name: Content, SEO and internal link checks
+        run: node scripts/check.mjs
+
+      - name: HTML validation
+        run: npx html-validate "site/**/*.html"
+
+      - name: Check SVG assets
+        run: |
+          for f in site/assets/img/*.svg; do
+            xmllint --noout "$f"
+          done
+
+  lighthouse:
+    name: Lighthouse budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install tooling
+        run: npm install --no-audit --no-fund
+
+      - name: Run Lighthouse CI
+        run: npx lhci autorun
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          retention-days: 14
+
+  # Deployment is intentionally manual: the production host is a third-party
+  # lighttpd instance reached over SFTP. See docs/05-hosting-and-deployment.md.
+  # Enable this job only after the secrets below exist in the repository.
+  #
+  # deploy:
+  #   needs: [validate, lighthouse]
+  #   if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+  #   runs-on: ubuntu-latest
+  #   environment: production
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Deploy over rsync/SSH
+  #       env:
+  #         DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+  #         DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+  #         DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+  #       run: ./deploy/deploy.sh
