@@ -1,0 +1,77 @@
+name: Deploy preview (noindex)
+
+# Publishes site/ to GitHub Pages as a *preview*.
+# Every page is served with <meta name="robots" content="noindex, nofollow">,
+# robots.txt contains no sitemap, and sitemap.xml is not shipped.
+# The production domain stays canonical: the <link rel="canonical"> tags still
+# point at https://hagen-kollegen.de.
+#
+# To turn this into the production deployment you would:
+#   1. add a CNAME with the real domain,
+#   2. drop BASE_PATH (site then lives at the domain root),
+#   3. remove the noindex injection from scripts/build-pages.mjs.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/build-pages.mjs"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build noindex preview
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Content gate
+        run: node scripts/check.mjs
+
+      - name: Build preview under /<repository>/
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: node scripts/build-pages.mjs
+
+      - name: Assert that indexing is disabled
+        run: |
+          set -e
+          pages=$(find _site -name '*.html' | wc -l)
+          indexed=$(grep -rl 'content="noindex, nofollow"' _site --include='*.html' | wc -l)
+          echo "pages: $pages, with noindex: $indexed"
+          test "$pages" = "$indexed"
+          test ! -f _site/sitemap.xml
+          ! grep -qi "sitemap:" _site/robots.txt
+          grep -q "noindex" _site/robots.txt
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -14,6 +14,9 @@ npm-debug.log*
 .lighthouseci/
 *.lighthouse.report.html
 
+# Generated preview output
+_site/
+
 # Local env
 .env
 .env.local
