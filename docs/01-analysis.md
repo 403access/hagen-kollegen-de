@@ -26,8 +26,8 @@ three things a law firm's site has to do:
    domain, `baurecht-ulm.de`, is currently broken (see 3.4).
 2. **Be usable.** There is no viewport meta tag, the layout is a fixed 590 px
    table with a 164 px sidebar, and body text is 12 px. On a phone the content
-   is clipped (see screenshot) — around two thirds of visitors cannot read it
-   without pinch-zooming and horizontal scrolling. There is no contact form, no
+   is clipped (see screenshot) — no visitor on a phone can read it without
+   pinch-zooming and horizontal scrolling. There is no contact form, no
    opening hours, no directions, no "how do I become a client" path.
 3. **Be compliant.** The imprint lacks the legal form and the persons
    authorised to represent the firm, quotes an invalid VAT ID, cites the
