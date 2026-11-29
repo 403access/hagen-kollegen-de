@@ -23,12 +23,13 @@ Legend: ✅ done · 🟡 in progress · ⬜ planned · ⏸ waiting for the firm 
 | 9 | Hosting, deployment, handover | [`05-hosting-and-deployment.md`](docs/05-hosting-and-deployment.md) | ✅ | 1 d |
 | 10 | Offer | [`06-angebot.md`](docs/06-angebot.md) | ✅ | 0.5 d |
 | 11 | Outreach | [`07-anschreiben.md`](docs/07-anschreiben.md) | ✅ | 0.25 d |
-| 12 | Legal sign-off | [`legal-checklist.md`](docs/legal-checklist.md) | ⏸ | 0.5 d (firm) |
-| 13 | Content sign-off & portraits | – | ⏸ | 1 d (firm) |
-| 14 | Go-live & redirect cut-over | runbook §7 | ⬜ | 0.5 d |
-| 15 | Post-launch (30/60/90) | – | ➖ | 0.5 d / month |
+| 12 | QA report | [`08-qa.md`](docs/08-qa.md) | ✅ | 0.5 d |
+| 13 | Legal sign-off | [`legal-checklist.md`](docs/legal-checklist.md) | ⏸ | 0.5 d (firm) |
+| 14 | Content sign-off & portraits | – | ⏸ | 1 d (firm) |
+| 15 | Go-live & redirect cut-over | runbook §7 | ⬜ | 0.5 d |
+| 16 | Post-launch (30/60/90) | – | ➖ | 0.5 d / month |
 
-Total to go-live: **≈ 11 person-days**, of which ≈ 2 days are on the firm's side.
+Total to go-live: **≈ 11.5 person-days**, of which ≈ 2 days are on the firm's side.
 
 ---
 
@@ -91,7 +92,10 @@ the concept document alone.
 | Link check | `linkinator` | No broken internal or external links |
 | CI pipeline | `.github/workflows/ci.yml` | Runs on every push and PR; artefacts uploaded |
 
-**Exit criterion:** a red pipeline blocks a broken release.
+| QA report | `08-qa.md` | Every automated and manual test documented with its result |
+
+**Exit criterion:** a red pipeline blocks a broken release, and every claim in
+the offer is backed by a reproducible test.
 
 ---
 
@@ -126,13 +130,14 @@ These block go-live and are owned by the firm.
 
 | # | Task | Owner | Why it matters |
 | --- | --- | --- | --- |
-| 12 | Confirm legal data: legal form, representatives, VAT ID, insurance, professional titles, § 18 MStV person | Firm | Imprint is abmahnfähig without it |
-| 12 | Approve privacy policy and processor agreements (hoster, mail) | Firm | Art. 13/28 GDPR |
-| 13 | Supply portraits ≥ 1200 px, landscape 4:5 | Firm/photographer | Current files are 55 px |
-| 13 | Confirm office hours, phone numbers per location, whether Günzburg is staffed | Firm | NAP consistency, local SEO |
-| 13 | Approve practice-area copy (legal advertising, § 43b BRAO) | Firm | Wording must be factually true |
-| 13 | Clear image rights for the Minster drawing and the aerial photo | Firm | Copyright |
-| 13 | Decide on English version (phase 9) | Firm | Effort and maintenance |
+| 13 | Confirm legal data: legal form, representatives, VAT ID, insurance, professional titles, § 18 MStV person | Firm | Imprint is abmahnfähig without it |
+| 13 | Approve privacy policy and processor agreements (hoster, mail) | Firm | Art. 13/28 GDPR |
+| 14 | Supply portraits ≥ 1200 px, landscape 4:5 | Firm/photographer | Current files are 55 px |
+| 14 | Confirm office hours, phone numbers per location, whether Günzburg is staffed | Firm | NAP consistency, local SEO |
+| 14 | Approve practice-area copy (legal advertising, § 43b BRAO) | Firm | Wording must be factually true |
+| 14 | Clear image rights for the Minster drawing and the aerial photo | Firm | Copyright |
+| 14 | Decide on English version (phase 9) | Firm | Effort and maintenance |
+| 14 | Consolidate `baurecht-ulm.de`: 301 to the new Baurecht page, cancel the old ReNoStar CMS if still billed | Firm | Currently 404 with a self-signed certificate |
 
 ---
 

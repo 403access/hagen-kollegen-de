@@ -157,6 +157,7 @@ with a fallback note, so nothing silently disappears.
 | `www.hagen-kollegen.de` | CNAME | to apex | unchanged (301 at server) | 3600 |
 | `test.hagen-kollegen.de` | A | 80.153.10.69 | **delete** (or protect) | – |
 | `hagen-ra.de` | A | 80.153.10.69 | unchanged + 301 | 3600 |
+| `baurecht-ulm.de` | A | 134.119.247.123 (ispgateway) | **301 to `/rechtsgebiete/baurecht.html`**, keep the domain one year | 3600 |
 | `MX` | MX | wagner-net | **unchanged** | – |
 | `TXT` SPF | TXT | `v=spf1 include:_spf.mail.wagner-net.com ~all` | unchanged | – |
 | `_dmarc` | TXT | – | `v=DMARC1; p=none; rua=mailto:dmarc@hagen-kollegen.de; adkim=r; aspf=r` | 3600 |
@@ -166,12 +167,28 @@ Notes:
 
 * Lower the TTL to 300 **48 hours before** the cut-over, raise it back to 3600
   a week later.
+* `baurecht-ulm.de` currently answers 404 over HTTP and presents a self-signed
+  certificate over HTTPS. It is no longer served from its old CMS host. Do not
+  point it at the lighttpd server as a second vhost; redirect it there instead.
 * Do not change MX, SPF or DKIM in the same window as the web cut-over. If
   something breaks, you want to know which change caused it.
 * DMARC starts at `p=none` and is tightened to `quarantine`, then `reject`,
   after two weeks of clean aggregate reports.
 
 ---
+
+### 5.1 Consolidating `baurecht-ulm.de`
+
+The domain was a ReNoStar CMS site, last archived on 2026-08-08, and is offline
+today. Two options:
+
+| Option | Effort | Effect |
+| --- | --- | --- |
+| **A · Retire it (recommended)** | 30 min | Add a vhost for `baurecht-ulm.de` on the lighttpd host with a single 301 to `https://hagen-kollegen.de/rechtsgebiete/baurecht.html`, keep the registration one year, then let it expire |
+| B · Revive it as a microsite | 2–3 days | Separate content, separate maintenance, competing with the main site — not recommended for a three-lawyer firm |
+
+If ReNoStar still invoices a CMS licence, cancel it in writing and confirm the
+cancellation. The archived imprint still names the vendor.
 
 ## 6. Redirects
 

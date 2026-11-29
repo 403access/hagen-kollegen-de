@@ -17,9 +17,13 @@ three things a law firm's site has to do:
 
 1. **Be found.** The start page contains **zero words of indexable text**. Google
    receives 772 bytes of `<frameset>` markup and an empty `<noframes>` block.
-   There are no service pages, no meta descriptions, no `<h1>`, no sitemap, no
-   structured data. Twenty years of accumulated links were thrown away when the
-   site moved from `.htm` to `.html` without redirects.
+   Individual frame documents are indexed — a search for the firm returns
+   `sophiahagen.html` with the typo "Sopia Hagen" in the title — but they carry
+   no navigation, no meta description and no context. There are no service
+   pages, no `<h1>`, no sitemap, no structured data, so nothing can rank for the
+   terms that produce mandates. Twenty years of accumulated links were thrown
+   away when the site moved from `.htm` to `.html` without redirects. A second
+   domain, `baurecht-ulm.de`, is currently broken (see 3.4).
 2. **Be usable.** There is no viewport meta tag, the layout is a fixed 590 px
    table with a 164 px sidebar, and body text is 12 px. On a phone the content
    is clipped (see screenshot) — around two thirds of visitors cannot read it
@@ -125,6 +129,37 @@ well — but the configuration is at defaults from a decade ago. Details and the
 concrete target configuration are in
 [`05-hosting-and-deployment.md`](05-hosting-and-deployment.md).
 
+### 3.4 Second domain: baurecht-ulm.de
+
+During the search-engine review a second domain of the same firm surfaced:
+
+| Item | Finding |
+| --- | --- |
+| DNS | `www.baurecht-ulm.de` → `134.119.247.123` (ISPConfig/ispgateway, nginx) |
+| HTTP | **`404 Not Found`** for the root (14 bytes) |
+| HTTPS | **self-signed certificate** `CN=webslave.ispgateway.de`, valid 2023–2050 — i.e. a server default, not a real certificate |
+| Apex | `baurecht-ulm.de` 301 → `http://www.baurecht-ulm.de/` → 404 |
+| Last known state | Archived 2026-08-08: a CMS site by **ReNoStar GmbH**, titled "Rechtsanwalt Ulm Rechtsberatung Günzburg 0731-67080" |
+| Content | Same practice description, same BRAGO reference, same dead BRAK link, same missing legal form and insurance |
+| **VAT ID** | **`DE 147 045 349`** — a valid German format. The main site states `DE 88018/50708`, which is **not** a valid VAT ID. |
+| Günzburg | `89308 Günzburg`, phone `08221 30006`, fax `08221 21652` — different from the main site, which lists `89312` and the Ulm number |
+| Stock imagery | The archived imprint credits Shutterstock and Adobe Stock — licence terms need checking |
+
+Consequences:
+
+* Anyone who follows an old link, a directory entry or a Google Business Profile
+  link to `baurecht-ulm.de` hits a **404 or a browser certificate warning**.
+* The firm may still be paying for the ReNoStar CMS while the site is offline.
+* Two sites with different VAT IDs and different Günzburg phone numbers is the
+  opposite of the NAP consistency local search requires.
+* The valid VAT ID on the *other* site proves that the value on the main site is
+  wrong — not merely outdated.
+
+**Recommendation:** retire the second domain with a 301 to
+`https://hagen-kollegen.de/rechtsgebiete/baurecht.html` (path-preserving), cancel
+the CMS if it is still billed, and keep the domain registration for one year so
+old links and printed material still resolve.
+
 ---
 
 ## 4. Findings
@@ -212,6 +247,8 @@ than the score suggests.
 | SEO-12 | Custom 404 page is an English XHTML document with no navigation or search — every dead link is a dead end. | Medium | S |
 | SEO-13 | `test.hagen-kollegen.de` serves an identical public copy; `hagen-ra.de` redirects with 302. Both dilute the canonical host. | High | S |
 | SEO-14 | No `hreflang`/language versions, although two lawyers list English and French and the site was trilingual until 2018. | Medium | L |
+| SEO-15 | **`baurecht-ulm.de` is broken**: 404 on the root, self-signed certificate on HTTPS. Any inbound link lands on an error page. | Critical | S |
+| SEO-16 | The two domains state **different VAT IDs** and **different Günzburg phone numbers** — conflicting NAP data and a credibility problem. | High | S |
 
 ### 4.6 Legal and compliance (Germany)
 
@@ -255,6 +292,7 @@ than the score suggests.
 | OPS-01 | No CMS, no staging workflow, no deployment process → every text change is a manual edit by whoever still understands GoLive output. This is the root cause of 20 years of stagnation. | High | M |
 | OPS-02 | No redirect maintenance → legacy URLs dead (ARCH-09). | High | S |
 | OPS-03 | No automated checks (HTML validity, links, accessibility, Lighthouse) before publishing. | Medium | M |
+| OPS-04 | A second site (`baurecht-ulm.de`) was built on a paid CMS by ReNoStar and is now offline — possibly still billed, definitely unmaintained. | High | S |
 
 ### 4.8 Content and brand
 
@@ -290,8 +328,9 @@ a legal exposure, a hard usability failure or a security defect.
    a firm bound by § 203 StGB. (`SEC-01` … `SEC-03`)
 7. **No textual brand, no `lang`, no headings, missing alt text** → the site is
    effectively inaccessible. (`A11Y-01`, `A11Y-02`)
-8. **Public `test.` mirror** and **302s instead of 301s** → duplicate content,
-   split signals, lost link equity. (`SEC-06`, `SEO-13`, `ARCH-09`)
+8. **Public `test.` mirror**, **302s instead of 301s** and a **broken second
+   domain** → duplicate content, split signals, lost link equity and dead
+   inbound links. (`SEC-06`, `SEO-13`, `SEO-15`, `ARCH-09`)
 9. **Dead JavaScript dependency** and a **dead external link in the imprint** —
    visible signs that nobody maintains the site. (`ARCH-04`, `LEGAL-04`)
 
@@ -339,3 +378,10 @@ pages go live (full list in [`legal-checklist.md`](legal-checklist.md)):
 6. Who is responsible for content under § 18 (2) MStV?
 7. Is `hagen-ra.de` still needed, and may `test.` be taken offline?
 8. Who hosts and maintains the site today (contract, access, mail setup)?
+9. Is `baurecht-ulm.de` still under contract with ReNoStar, and may it be
+   redirected to the new site?
+10. Which VAT ID is correct — `DE 147 045 349` (from `baurecht-ulm.de`) or the
+    number on the current site? Does the Günzburg office have its own phone
+    number `08221 30006`?
+11. Is Dr. Hagen's admission in 1977 (as listed in the official bar directory)
+    to be mentioned on the site?

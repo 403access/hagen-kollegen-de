@@ -21,6 +21,7 @@ tracking.
 | [`docs/05-hosting-and-deployment.md`](docs/05-hosting-and-deployment.md) | EN | Hosting findings, runbook, rollback, handover |
 | [`docs/06-angebot.md`](docs/06-angebot.md) | **DE** | Offer, ready to send |
 | [`docs/07-anschreiben.md`](docs/07-anschreiben.md) | **DE** | Outreach e-mail, ready to send |
+| [`docs/08-qa.md`](docs/08-qa.md) | EN | Test matrix and measured results |
 | [`docs/legal-checklist.md`](docs/legal-checklist.md) | **DE** | Sign-off checklist for the firm before go-live |
 | [`research/`](research/) | – | Byte-for-byte snapshot of the old site + evidence |
 
@@ -65,4 +66,10 @@ scripts/              local dev + CI checks
 
 ## Status
 
-See [`ROADMAP.md`](ROADMAP.md) for the live status table.
+Everything that can be built without the firm is complete and committed:
+17 pages, CI green, Lighthouse 99–100, deployment and handover documented.
+What is open is listed in [`ROADMAP.md`](ROADMAP.md) phase 7 — it is all
+firm-side information (legal data, portraits, sign-offs) plus the go-live
+window.
+
+![Start page](docs/assets/screenshots/neu-desktop.png)

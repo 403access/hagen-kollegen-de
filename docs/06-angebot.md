@@ -34,6 +34,9 @@ Prüfung der öffentlich abrufbaren Seite hat ergeben:
   „Fachanwalt für Baurecht und Architektenrecht").
 * TLS 1.0/1.1 sind aktiv, HSTS fehlt, es gibt keinen DMARC-Eintrag – E-Mails im
   Namen der Kanzlei sind fälschbar.
+* Die Zweitdomain **`baurecht-ulm.de` ist derzeit nicht erreichbar** (404,
+  selbstsigniertes Zertifikat). Dort ist eine andere USt-IdNr. hinterlegt als auf
+  der Hauptseite – eine der beiden Angaben ist falsch.
 
 Die vollständige, mit Messwerten belegte Analyse liegt diesem Angebot als
 Dokument bei (`01-analysis.md`) und ist Grundlage der folgenden Leistungen.
@@ -101,6 +104,7 @@ Zahlungsziel: 14 Tage nach Rechnungsstellung.
 | **Betreuung** (monatlich: Updates, TLS- und Backup-Kontrolle, 1 Stunde Inhaltsänderungen, Reporting) | 89 € netto/Monat, 12 Monate | Kündbar mit 3 Monaten Frist |
 | **Zusätzliche Inhaltsseiten** (z. B. Fachartikel, Standortseite Günzburg) | 290 € netto je Seite | Nach Aufwand, vorab abgestimmt |
 | **Google-Business-Profil** für beide Standorte einrichten und optimieren | 450 € netto | Einmalig, inklusive NAP-Abgleich |
+| **Domain-Konsolidierung** `baurecht-ulm.de` (301, CMS-Kündigung begleiten) | 350 € netto | Verhindert, dass alte Links ins Leere laufen |
 
 ---
 

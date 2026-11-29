@@ -1,5 +1,10 @@
 # Before / after comparison
 
+![Startseite auf einem 390-px-Bildschirm](assets/screenshots/vergleich-mobil.png)
+
+*Left: the current site at 390 px. Right: the new site at the same width. No
+zoom, no scrolling sideways.*
+
 Measured on 29 November 2026. "Before" values come from the public site
 ([`research/`](../research/)), "after" values from this repository served
 locally with `python3 -m http.server` and audited with Lighthouse 12 and
@@ -17,12 +22,12 @@ locally with `python3 -m http.server` and audited with Lighthouse 12 and
 | Meta descriptions | 0 | 16 | +16 |
 | `<h1>` elements | 0 | 17 (one per page) | +17 |
 | Structured data blocks | 0 | 17 (`LegalService`, `BreadcrumbList`, `ContactPage`) | +17 |
-| Internal links to practice areas | 0 | 40+ | – |
-| First-load weight (start page) | 332 KB | **174 KB** | −48 % |
-| Requests | 8 + 1 broken (`CSScriptLib.js` 404) | 10, all 200 | – |
-| JavaScript | ~14 KB GoLive runtime, dead | **3.7 KB**, all progressive | −73 % |
-| CSS | 0 (inline `<font>`) | 20 KB, one file | – |
-| Favicon | **113 KB** | 0.5 KB SVG + 4 KB PNG | −96 % |
+| Internal links to practice areas | 0 | 33 | +33 |
+| First-load weight (start page) | ~198 KB (311 KB incl. favicon) | **174 KB** | −12 % / −44 %, with 600 words of content instead of 0 |
+| Requests | 13, one of them a 404 (`CSScriptLib.js`) | 10, all 200 | – |
+| JavaScript | ~14 KB GoLive runtime, dead | **2.9 KB**, all progressive | −79 % |
+| CSS | 0 (inline `<font>`) | 25.6 KB, one file | – |
+| Favicon | **113 KB** | 0.7 KB SVG + 4 KB PNG | −96 % |
 | Third-party requests | 0 | **0** | equal |
 | Cookies | 0 | **0** | equal |
 | Lighthouse Performance (mobile) | not measurable (`NO_FCP`) | **99** | – |
@@ -98,7 +103,7 @@ than the scores.
 | Compression | none | `mod_deflate` in target config |
 | Caching | `ETag` only | `Cache-Control: max-age=31536000, immutable` for assets |
 | Protocol | HTTP/1.1 | HTTP/2 (target config) |
-| Favicon | 113 KB | 0.5 KB SVG |
+| Favicon | 113 KB | 0.7 KB SVG |
 
 ### 2.5 Legal and compliance
 
@@ -148,6 +153,7 @@ These are known, documented and owned:
 | No English version | Lost international enquiries | Firm decision | Roadmap phase 9 |
 | No analytics | No conversion data | Optional, privacy-first only | Roadmap phase 9 |
 | No online booking | More phone calls | Deliberate (BFSG) | `02-concept.md` §13 |
+| `baurecht-ulm.de` still 404 | Dead inbound links, possible CMS cost | Firm decision | `05-hosting-and-deployment.md` §5.1 |
 
 ---
 

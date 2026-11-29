@@ -130,6 +130,23 @@ it says nothing about the real mobile experience (see screenshot).
   buttons were removed but their target files were never deleted from the
   frame actions.
 
+## Additional finding: `baurecht-ulm.de`
+
+A search-engine review surfaced a second domain of the same firm. Checked on the
+same day:
+
+```text
+http://www.baurecht-ulm.de/      → 404 Not Found (nginx, 14 bytes)
+https://www.baurecht-ulm.de/     → self-signed cert CN=webslave.ispgateway.de
+http://baurecht-ulm.de/          → 301 to http://www.baurecht-ulm.de/ → 404
+A record                         → 134.119.247.123 (ispgateway / ISPConfig)
+```
+
+The Wayback snapshot from 2026-08-08 still shows a ReNoStar CMS site with its own
+imprint: VAT ID `DE 147 045 349`, Günzburg phone `08221 30006`, postal code
+`89308`, and the same outdated BRAGO/BRAK references as the main site. The
+archived copy is kept in `research/evidence/baurecht-ulm-impressum-2026-08-08.html`.
+
 ## What this snapshot cannot tell us
 
 Deliberately listed, because the offer must not promise what was not verified:

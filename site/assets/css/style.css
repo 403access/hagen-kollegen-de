@@ -1129,7 +1129,15 @@ hr {
     border-bottom: 0;
   }
 
-  .site-nav .btn { margin-top: var(--s-4); }
+  .site-nav li:last-child { border-bottom: 0; }
+
+  .site-nav .btn { margin-top: var(--s-4); width: 100%; }
+
+  /* Without JavaScript the navigation cannot collapse, so it is always
+     expanded and must sit below the wordmark instead of beside it. */
+  html:not(.js) .header-inner { flex-wrap: wrap; padding-bottom: var(--s-3); }
+  html:not(.js) .site-nav { width: 100%; }
+  html:not(.js) .site-nav ul { padding-top: var(--s-1); }
 
   .header-phone { display: none; }
 

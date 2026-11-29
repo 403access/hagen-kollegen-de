@@ -17,13 +17,13 @@ einer dieser Punkte offen ist.
 | --- | --- | --- | --- | --- |
 | 1.1 | **Rechtsform** der Kanzlei | § 5 Abs. 1 Nr. 1 DDG | z. B. „PartG mbB", „GbR", „PartG" – exakt wie im Gesellschaftsvertrag | ☐ |
 | 1.2 | **Vertretungsberechtigte Personen** | § 5 Abs. 1 Nr. 1 DDG | Vor- und Nachname aller vertretungsberechtigten Partner | ☐ |
-| 1.3 | **USt-IdNr.** | § 5 Abs. 1 Nr. 6 DDG, § 27a UStG | Format `DE` + 9 Ziffern. Die bisherige Angabe „DE 88018/50708" ist **keine gültige USt-IdNr.** – bitte prüfen, ob es sich um eine Steuernummer handelt oder ob keine USt-IdNr. vorliegt (dann entfällt die Angabe). | ☐ |
+| 1.3 | **USt-IdNr.** | § 5 Abs. 1 Nr. 6 DDG, § 27a UStG | Format `DE` + 9 Ziffern. Die Angabe auf hagen-kollegen.de („DE 88018/50708") ist **keine gültige USt-IdNr.** Auf `baurecht-ulm.de` stand zuletzt **`DE 147 045 349`** – bitte bestätigen, dann wird diese Nummer eingetragen. Wenn keine USt-IdNr. vorliegt, entfällt die Angabe. | ☐ |
 | 1.4 | **Berufsbezeichnung und Verleihungsstaat** | § 2 Abs. 1 Nr. 3 DL-InfoV | „Rechtsanwalt/Rechtsanwältin, verliehen in der Bundesrepublik Deutschland" – bitte bestätigen | ☐ |
 | 1.5 | **Zuständige Kammer** | § 5 Abs. 1 Nr. 5 DDG | Rechtsanwaltskammer Stuttgart – bestätigen | ☐ |
 | 1.6 | **Berufsrechtliche Regelungen** | § 5 Abs. 1 Nr. 5 DDG | BRAO, BORA, FAO, RVG, CCBE – im Entwurf bereits korrigiert (BRAGO entfernt) | ☐ |
 | 1.7 | **Berufshaftpflichtversicherung** | § 2 Abs. 1 Nr. 4 DL-InfoV i. V. m. § 51 BRAO | Name und Anschrift des Versicherers, räumlicher Geltungsbereich | ☐ |
 | 1.8 | **Verantwortlicher nach § 18 Abs. 2 MStV** | § 18 Abs. 2 MStV | Name und Anschrift (in der Regel ein Partner) | ☐ |
-| 1.9 | **Standort Günzburg** | § 5 DDG | Ist Siedlungstraße 13 eine Niederlassung, ein Terminbüro oder nur eine Korrespondenzadresse? Der Entwurf nennt sie als „weitere Niederlassung". | ☐ |
+| 1.9 | **Standort Günzburg** | § 5 DDG | Ist Siedlungstraße 13 eine Niederlassung, ein Terminbüro oder nur eine Korrespondenzadresse? Der Entwurf nennt sie als „weitere Niederlassung". Außerdem: Auf `baurecht-ulm.de` war eine eigene Nummer hinterlegt (**08221 30006**, Fax 08221 21652) und die PLZ **89308** statt 89312. Welche Angaben gelten? | ☐ |
 | 1.10 | **Streitbeilegung** | § 36 VSBG | Der Entwurf enthält die Erklärung, nicht an einem Verbraucherschlichtungsverfahren teilzunehmen. Bitte bestätigen. | ☐ |
 
 > Der Link zur Europäischen Online-Streitbeilegungsplattform ist bewusst

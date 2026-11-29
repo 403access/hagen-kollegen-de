@@ -20,8 +20,8 @@ sich konkret auf Mandate auswirken:
   keine Seite, die ranken könnte.
 * **Das Impressum ist nicht auf dem Stand der Zeit.** Es nennt keine Rechtsform
   und keine Vertretungsberechtigten, verweist auf die seit 2004 aufgehobene
-  BRAGO und enthält eine USt-IdNr. in einem Format, das das Finanzamt nicht
-  vergibt.
+  BRAGO – und nennt eine USt-IdNr., die kein gültiges Format hat. Auf Ihrer
+  zweiten Seite `baurecht-ulm.de` steht dagegen eine andere, gültige Nummer.
 
 Das sind keine Designfragen, sondern Punkte, die Anfragen kosten und im
 Impressum abmahnfähig sind.
@@ -33,6 +33,11 @@ sprechen 15 Minuten – dann zeige ich Ihnen die Stellen direkt im Browser.
 Mit freundlichen Grüßen
 [Name]
 [Telefon] · [E-Mail] · [Website]
+
+P.S.: Ihre zweite Domain `baurecht-ulm.de` ist derzeit gar nicht erreichbar –
+dort steht nur „404 Not Found", und im Browser erscheint eine
+Zertifikatswarnung. Falls die Adresse irgendwo verlinkt ist, verlieren Sie dort
+gerade Anfragen, ohne es zu merken.
 
 ---
 
@@ -52,11 +57,11 @@ Mit freundlichen Grüßen
 ## Kurzvariante für Kontaktformular oder LinkedIn (max. 600 Zeichen)
 
 > Guten Tag Herr Dr. Hagen, ich habe hagen-kollegen.de auf dem Smartphone
-> geöffnet: Die Seite lässt sich nicht seitlich scrollen, Inhalte werden
-> abgeschnitten, und die Startseite enthält keinen Text, den Google indexieren
-> kann. Dazu kommt ein Impressum, das auf die seit 2004 aufgehobene BRAGO
-> verweist. Ich habe das in einer kurzen Analyse zusammengefasst – darf ich sie
-> Ihnen senden? Mit freundlichen Grüßen, [Name], [Telefon]
+> geöffnet: Inhalte werden abgeschnitten, und die Startseite enthält keinen
+> Text, den Google indexieren kann. Das Impressum verweist auf die seit 2004
+> aufgehobene BRAGO. Ihre zweite Domain baurecht-ulm.de zeigt derzeit nur einen
+> 404-Fehler. Ich habe das in einer kurzen Analyse zusammengefasst – darf ich
+> sie Ihnen senden? Mit freundlichen Grüßen, [Name], [Telefon]
 
 ## Falls die Kanzlei nach dem Preis fragt
 
