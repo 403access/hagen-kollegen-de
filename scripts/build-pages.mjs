@@ -103,9 +103,9 @@ writeFileSync(
 // 5. do not let GitHub Pages run Jekyll over the output
 writeFileSync(join(OUT, ".nojekyll"), "");
 
-// 6. render docs/ to /docs/ (noindex, confidential documents excluded)
+// 6. render all of docs/ to /docs/ (noindex)
 const docs = buildDocs({ base, outDir: OUT });
-console.log(`  docs: ${docs.pages} pages${docs.skipped.length ? `, kept private: ${docs.skipped.join(", ")}` : ""}`);
+console.log(`  docs: ${docs.pages} pages`);
 
 // 7. sanity check: no unprefixed root-absolute references left
 const leftovers = [];

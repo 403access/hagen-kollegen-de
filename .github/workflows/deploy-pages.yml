@@ -6,8 +6,8 @@ name: Deploy preview (noindex)
 # The production domain stays canonical: the <link rel="canonical"> tags still
 # point at https://hagen-kollegen.de.
 #
-# docs/ is rendered to /docs/ by scripts/build-docs.mjs. Commercial documents
-# (offer, outreach e-mail, legal checklist) are excluded by default.
+# docs/ is rendered to /docs/ by scripts/build-docs.mjs. All documents are
+# published, including the offer and the outreach e-mail.
 #
 # To turn this into the production deployment you would:
 #   1. add a CNAME with the real domain,
@@ -69,9 +69,9 @@ jobs:
           ! grep -qi "sitemap:" _site/robots.txt
           grep -q "noindex" _site/robots.txt
           test -f _site/docs/index.html
-          test ! -e _site/docs/06-angebot.html
-          test ! -e _site/docs/07-anschreiben.html
-          test ! -e _site/docs/legal-checklist.html
+          test -f _site/docs/06-angebot.html
+          test -f _site/docs/07-anschreiben.html
+          test -f _site/docs/legal-checklist.html
 
       - uses: actions/configure-pages@v5
 

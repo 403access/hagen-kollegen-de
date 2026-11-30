@@ -12,8 +12,8 @@
  *   - links between docs are rewritten from .md to .html
  *   - links into the repository (../research/, ../deploy/, ../README.md) point
  *     at GitHub, because those paths are not part of the Pages artifact
- *   - client-facing commercial documents (offer, outreach e-mail, legal
- *     checklist) are NOT published unless DOCS_INCLUDE_CONFIDENTIAL=1
+ *   - every file in docs/ is published, including the offer, the outreach
+ *     e-mail and the legal checklist
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -22,13 +22,6 @@ import { marked } from "marked";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "docs");
-
-/** Commercial / client-facing documents that stay out of the public preview. */
-const CONFIDENTIAL = new Set([
-  "06-angebot.md",
-  "07-anschreiben.md",
-  "legal-checklist.md",
-]);
 
 const DESCRIPTIONS = {
   "01-analysis.md": "Status quo: technical, UX, SEO, legal, accessibility, hosting",
@@ -46,6 +39,9 @@ const DESCRIPTIONS = {
 
 const REPO = process.env.GITHUB_REPOSITORY || "403access/hagen-kollegen-de";
 const BRANCH = "main";
+
+/** Documents written in German. */
+const GERMAN = new Set(["06-angebot.md", "07-anschreiben.md", "legal-checklist.md"]);
 
 function esc(text) {
   return String(text)
@@ -112,9 +108,9 @@ function rewriteLinks(markdown, published) {
   });
 }
 
-function layout({ title, body, nav, base, isIndex = false }) {
+function layout({ title, body, nav, base, isIndex = false, lang = "en" }) {
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -170,10 +166,8 @@ function postProcess(html) {
 }
 
 export function buildDocs({ base = "", outDir }) {
-  const includeConfidential = process.env.DOCS_INCLUDE_CONFIDENTIAL === "1";
   const files = readdirSync(SRC)
     .filter((file) => file.endsWith(".md"))
-    .filter((file) => includeConfidential || !CONFIDENTIAL.has(file))
     .sort();
 
   const docs = files.map((file) => {
@@ -212,6 +206,7 @@ export function buildDocs({ base = "", outDir }) {
         body,
         nav: navFor(doc.file),
         base,
+        lang: GERMAN.has(doc.file) ? "de" : "en",
       })
     );
   }
@@ -266,7 +261,7 @@ ${cards}
     else copyFileSync(source, target);
   }
 
-  return { pages: docs.length + 1, skipped: includeConfidential ? [] : [...CONFIDENTIAL].filter((f) => existsSync(join(SRC, f))) };
+  return { pages: docs.length + 1 };
 }
 
 function copyDir(from, to) {

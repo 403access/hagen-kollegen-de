@@ -238,19 +238,17 @@ How the preview build differs from production:
 The docs preview renders every working document to plain HTML under `/docs/`,
 with a shared sidebar and stylesheet. Cross-document links are rewritten from
 `.md` to `.html`; links to files outside the Pages artifact (`../research/`,
-`../deploy/`) point at GitHub. The three client-facing commercial documents —
-`06-angebot.md`, `07-anschreiben.md` and `legal-checklist.md` — are **excluded**
-by default, because the preview URL is public. To include them in a deliberate
-build, set `DOCS_INCLUDE_CONFIDENTIAL=1` (and adjust the assertions in the
-workflow).
+`../deploy/`) point at GitHub. **Every file in `docs/` is published**, including
+the offer (`06-angebot.md`), the outreach e-mail (`07-anschreiben.md`) and the
+legal checklist. Treat `docs/` as public content.
 
 Notes:
 
 * The preview URL is public (GitHub Pages cannot do basic auth on a free plan).
-  It is protected only by being unlinked and `noindex`. Do not put confidential
-  content into it — and do not fill in the legal placeholders until go-live.
-  This is why the offer, the outreach e-mail and the legal checklist stay out of
-  the docs build.
+  It is protected only by being unlinked and `noindex`. Everything in `docs/` is
+  published to it, so do not commit secrets, unpublished personal data or
+  anything the firm would not want a third party to read — `noindex` and an
+  unlisted URL are not access control.
 * To remove the preview: Settings → Pages → unpublish, or delete the workflow
   and the `gh-pages` environment. The production runbook below is unaffected.
 * To promote this pipeline to production (only if the firm wants to host on
