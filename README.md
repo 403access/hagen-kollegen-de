@@ -41,7 +41,8 @@ they go to the firm. Working documents are in English.
 The site preview is built from `site/` by `scripts/build-pages.mjs`, which injects
 `noindex, nofollow` on every page, ships no sitemap and rewrites URLs for the
 `/<repository>/` sub-path. The same run renders `docs/*.md` to `/docs/` through
-`scripts/build-docs.mjs`. Details in
+`scripts/build-docs.mjs` and prints each document to an A4 PDF (via the local
+Chrome). Details in
 [`docs/05-hosting-and-deployment.md`](docs/05-hosting-and-deployment.md) §6a.
 
 ```bash

@@ -242,6 +242,11 @@ with a shared sidebar and stylesheet. Cross-document links are rewritten from
 the offer (`06-angebot.md`), the outreach e-mail (`07-anschreiben.md`) and the
 legal checklist. Treat `docs/` as public content.
 
+Each document is also printed to an A4 PDF (`/docs/<name>.pdf`) with a running
+header, page numbers and a print stylesheet. The PDFs are generated in the same
+build with the Chrome that is preinstalled on the runner; locally, set
+`CHROME_PATH` if Chrome is not in a standard location, or `PDF=0` to skip PDFs.
+
 Notes:
 
 * The preview URL is public (GitHub Pages cannot do basic auth on a free plan).

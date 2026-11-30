@@ -104,8 +104,8 @@ writeFileSync(
 writeFileSync(join(OUT, ".nojekyll"), "");
 
 // 6. render all of docs/ to /docs/ (noindex)
-const docs = buildDocs({ base, outDir: OUT });
-console.log(`  docs: ${docs.pages} pages`);
+const docs = await buildDocs({ base, outDir: OUT });
+console.log(`  docs: ${docs.pages} pages, ${docs.pdfs} PDFs`);
 
 // 7. sanity check: no unprefixed root-absolute references left
 const leftovers = [];

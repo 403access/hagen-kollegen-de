@@ -17,8 +17,9 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { marked } from "marked";
+import puppeteer from "puppeteer-core";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "docs");
@@ -42,6 +43,22 @@ const BRANCH = "main";
 
 /** Documents written in German. */
 const GERMAN = new Set(["06-angebot.md", "07-anschreiben.md", "legal-checklist.md"]);
+
+/** Chrome/Chromium used to print the PDF versions. */
+function findChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/opt/google/chrome/chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  ].filter(Boolean);
+  return candidates.find((candidate) => existsSync(candidate));
+}
 
 function esc(text) {
   return String(text)
@@ -108,7 +125,8 @@ function rewriteLinks(markdown, published) {
   });
 }
 
-function layout({ title, body, nav, base, isIndex = false, lang = "en" }) {
+function layout({ title, body, nav, base, isIndex = false, lang = "en", slug = null }) {
+  const pdfLink = slug ? `<a class="docs-pdf" href="${slug}.pdf" download>PDF ↓</a>\n    ` : "";
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -127,7 +145,7 @@ function layout({ title, body, nav, base, isIndex = false, lang = "en" }) {
     <span class="docs-brand-text"><strong>hagen-kollegen.de</strong><small>Relaunch documentation</small></span>
   </a>
   <nav class="docs-topnav" aria-label="Preview">
-    <a href="${base}/">Site preview →</a>
+    ${pdfLink}<a href="${base}/">Site preview →</a>
   </nav>
 </header>
 <div class="docs-shell">
@@ -141,7 +159,7 @@ function layout({ title, body, nav, base, isIndex = false, lang = "en" }) {
   <main id="main" class="docs-main">
 ${body}
     <footer class="docs-footer">
-      <p>${isIndex ? "" : `<a href="index.html">← All documents</a> · `}<a href="${base}/">Site preview</a> · <a href="https://github.com/${REPO}">Repository</a></p>
+      <p>${isIndex ? "" : `<a href="index.html">← All documents</a> · `}<a href="${base}/">Site preview</a>${slug ? ` · <a href="${slug}.pdf" download>PDF</a>` : ""} · <a href="https://github.com/${REPO}">Repository</a></p>
       <p>Every page is served with <code>noindex, nofollow</code>. Canonical site: <a href="https://hagen-kollegen.de/">hagen-kollegen.de</a>.</p>
     </footer>
   </main>
@@ -165,7 +183,7 @@ function postProcess(html) {
     );
 }
 
-export function buildDocs({ base = "", outDir }) {
+export async function buildDocs({ base = "", outDir }) {
   const files = readdirSync(SRC)
     .filter((file) => file.endsWith(".md"))
     .sort();
@@ -207,6 +225,7 @@ export function buildDocs({ base = "", outDir }) {
         nav: navFor(doc.file),
         base,
         lang: GERMAN.has(doc.file) ? "de" : "en",
+        slug: doc.slug,
       })
     );
   }
@@ -215,7 +234,7 @@ export function buildDocs({ base = "", outDir }) {
   const cards = docs
     .map(
       (doc) => `      <li>
-        <a href="${doc.slug}.html">
+        <a class="card-main" href="${doc.slug}.html">
           <span class="card-num">${esc(doc.slug.slice(0, 2))}</span>
           <span class="card-body">
             <span class="card-title">${esc(doc.title)}</span>
@@ -223,6 +242,7 @@ export function buildDocs({ base = "", outDir }) {
           </span>
           <span class="card-arrow" aria-hidden="true">→</span>
         </a>
+        <a class="card-pdf" href="${doc.slug}.pdf" download aria-label="PDF: ${esc(doc.title)}">PDF</a>
       </li>`
     )
     .join("\n");
@@ -232,7 +252,8 @@ export function buildDocs({ base = "", outDir }) {
       <h1>Documentation</h1>
       <p class="lede">Analysis, concept, implementation and handover for the new
       <a href="https://hagen-kollegen.de/">hagen-kollegen.de</a>. This is a
-      non-indexed preview of the working documents.</p>
+      non-indexed preview of the working documents. Every document is also
+      available as a PDF.</p>
     </div>
     <ul class="docs-cards">
 ${cards}
@@ -261,7 +282,64 @@ ${cards}
     else copyFileSync(source, target);
   }
 
-  return { pages: docs.length + 1 };
+  // 4. print the PDF versions from the rendered HTML
+  const pdfs = await buildPdfs(docs, out);
+
+  return { pages: docs.length + 1, pdfs };
+}
+
+async function buildPdfs(docs, out) {
+  if (process.env.PDF === "0") return 0;
+
+  const chrome = findChrome();
+  if (!chrome) {
+    console.warn("! Chrome not found — skipping PDF generation (set CHROME_PATH, or PDF=0 to silence)");
+    return 0;
+  }
+
+  const browser = await puppeteer.launch({
+    executablePath: chrome,
+    headless: true,
+    args: ["--no-sandbox", "--disable-dev-shm-usage", "--allow-file-access-from-files"],
+  });
+
+  const generatedAt = new Date().toISOString().slice(0, 10);
+  const brand = esc("hagen-kollegen.de — Relaunch documentation");
+
+  try {
+    const page = await browser.newPage();
+
+    for (const doc of docs) {
+      await page.goto(pathToFileURL(join(out, `${doc.slug}.html`)).href, { waitUntil: "load" });
+      await page.evaluate(async () => {
+        await Promise.all(
+          Array.from(document.images, (img) =>
+            img.complete
+              ? Promise.resolve()
+              : new Promise((resolve) => {
+                  img.addEventListener("load", resolve, { once: true });
+                  img.addEventListener("error", resolve, { once: true });
+                })
+          )
+        );
+      });
+
+      await page.pdf({
+        path: join(out, `${doc.slug}.pdf`),
+        format: "A4",
+        printBackground: true,
+        outline: true,
+        displayHeaderFooter: true,
+        margin: { top: "20mm", bottom: "18mm", left: "16mm", right: "16mm" },
+        headerTemplate: `<div style="width:100%;padding:0 16mm;font-family:Arial,sans-serif;font-size:7pt;color:#8a8378;">${brand}</div>`,
+        footerTemplate: `<div style="width:100%;padding:0 16mm;font-family:Arial,sans-serif;font-size:7pt;color:#8a8378;display:flex;justify-content:space-between;gap:8mm;"><span>${esc(doc.title)}</span><span>${generatedAt} · <span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+      });
+    }
+  } finally {
+    await browser.close();
+  }
+
+  return docs.length;
 }
 
 function copyDir(from, to) {
