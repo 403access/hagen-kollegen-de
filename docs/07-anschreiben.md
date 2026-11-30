@@ -23,6 +23,10 @@ sich konkret auf Mandate auswirken:
   BRAGO – und nennt eine USt-IdNr., die kein gültiges Format hat. Auf Ihrer
   zweiten Seite `baurecht-ulm.de` steht dagegen eine andere, gültige Nummer.
 
+Dazu kommt: Die Seite liefert Suchmaschinen und KI-Assistenten keine
+strukturierten Informationen über Kanzlei, Team und Rechtsgebiete. Auch dort ist
+die Kanzlei deshalb kaum anschlussfähig.
+
 Das sind keine Designfragen, sondern Punkte, die Anfragen kosten und im
 Impressum abmahnfähig sind.
 
@@ -67,5 +71,5 @@ gerade Anfragen, ohne es zu merken.
 
 Nicht mit einer Zahl einsteigen. Erst den Umfang klären, dann das Angebot
 (`06-angebot.md`) senden. Wenn eine Zahl gefordert wird: „Der Relaunch liegt bei
-7.900 € netto, inklusive Rechtstexten, Weiterleitungen und Übergabe. Die Analyse
-davor ist kostenfrei."
+7.900 € netto, inklusive Rechtstexten, Weiterleitungen, AI-Suchmaschinen-
+Grundlagen und Übergabe. Die Analyse davor ist kostenfrei."

@@ -28,8 +28,9 @@ Legend: ✅ done · 🟡 in progress · ⬜ planned · ⏸ waiting for the firm 
 | 14 | Content sign-off & portraits | – | ⏸ | 1 d (firm) |
 | 15 | Go-live & redirect cut-over | runbook §7 | ⬜ | 0.5 d |
 | 16 | Post-launch (30/60/90) | – | ➖ | 0.5 d / month |
+| 17 | Search visibility P0 | [`09-seo-aeo-geo-llmo.md`](docs/09-seo-aeo-geo-llmo.md), [`10-search-visibility-implementation.md`](docs/10-search-visibility-implementation.md), `site/` | ✅ | 1 d |
 
-Total to go-live: **≈ 11.5 person-days**, of which ≈ 2 days are on the firm's side.
+Total to go-live: **≈ 12.5 person-days**, of which ≈ 2 days are on the firm's side.
 
 ---
 
@@ -89,6 +90,7 @@ the concept document alone.
 | Content checker | `scripts/check.mjs` | Fails on missing title/description/h1/lang/alt, broken internal links, missing canonical, sitemap drift |
 | HTML validation | `html-validate` in CI | Zero errors |
 | Lighthouse budget | `lighthouserc.json` | ≥ 95 performance/a11y/best-practices/SEO, LCP < 1.5 s, CLS < 0.05 |
+| Structured data | `scripts/check.mjs` | JSON-LD parses; required types per page; answer blocks; FAQ count matches visible Q&As |
 | Link check | `linkinator` | No broken internal or external links |
 | CI pipeline | `.github/workflows/ci.yml` | Runs on every push and PR; artefacts uploaded |
 
@@ -135,6 +137,8 @@ These block go-live and are owned by the firm.
 | 14 | Supply portraits ≥ 1200 px, landscape 4:5 | Firm/photographer | Current files are 55 px |
 | 14 | Confirm office hours, phone numbers per location, whether Günzburg is staffed | Firm | NAP consistency, local SEO |
 | 14 | Approve practice-area copy (legal advertising, § 43b BRAO) | Firm | Wording must be factually true |
+| 14 | Approve answer-first blocks, FAQs and the intake-source privacy sentence | Firm | § 43b BRAO, Art. 13 GDPR |
+| 14 | Confirm the AI crawler/training policy | Firm | Governance; the policy is documented in `robots.txt` |
 | 14 | Clear image rights for the Minster drawing and the aerial photo | Firm | Copyright |
 | 14 | Decide on English version (phase 9) | Firm | Effort and maintenance |
 | 14 | Consolidate `baurecht-ulm.de`: 301 to the new Baurecht page, cancel the old ReNoStar CMS if still billed | Firm | Currently 404 with a self-signed certificate |
@@ -170,11 +174,13 @@ switch back by one directive — no restore from backup required.
 | When | Task | Why |
 | --- | --- | --- |
 | Day 1 | Search Console, Bing, sitemap, DMARC policy `p=none` → monitor | Indexing and mail authentication |
+| Day 1 | Baseline prompt panel (15 prompts × 5 engines × 3 runs) and AI crawler/referrer log review | Otherwise AI visibility is unfalsifiable |
 | Day 7 | Review 404 log, redirect gaps, Core Web Vitals (field data) | Catch what synthetic tests miss |
 | Day 30 | Local SEO: Google Business Profile for both offices, NAP audit, Apple Business Connect | Map pack visibility |
+| Day 30 | AI citation/recommendation review; fix retrieval gaps | Measure citations separately from traffic |
 | Day 30 | Tighten DMARC to `quarantine` after clean reports | Stop spoofing |
 | Day 60 | Content review with the firm: which pages convert? | Iterate on copy, not layout |
-| Day 90 | Decide on English version, insights/blog, online booking | Only with evidence of demand |
+| Day 90 | Decide on English version, insights/blog, online booking, ongoing AI visibility reporting | Only with evidence of demand |
 | ongoing | Care retainer: updates, TLS, backups, monitoring, 1 h content changes/month | Prevents a return to 2018 |
 
 ---
@@ -187,4 +193,5 @@ switch back by one directive — no restore from backup required.
 | Portraits never arrive | Team page looks unfinished | Monogram placeholders are shipped and look intentional |
 | Hoster cannot provide HTTP/2, HSTS or TLS 1.2-only | Security targets missed | Runbook includes a documented fallback and a migration option |
 | Loss of rankings during migration | Traffic dip | Full 301 map, sitemap, Search Console monitoring, 14-day watch |
+| AI answers misstate the firm | Wrong services, locations or credentials in answers | Accurate site + GBP + `sameAs`; prompt panel; correct the source, not the model |
 | Scope creep (booking, blog, English) | Budget overrun | Phases 9 are explicitly optional and priced separately |

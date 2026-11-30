@@ -50,7 +50,7 @@ It is **not yet an AI-search asset**, for four reasons:
    `Person`, `Service`, `FAQPage` or `sameAs`, and no `@id` link between the
    practice areas, the lawyers and the firm as one entity.
 3. **The content is clean but thin.** Practice pages carry 253–302 words of
-   unique copy and three FAQs, not the 500–700 words the concept promised.
+   unique copy and three FAQs, not the 600–900 words the concept targets.
    Profiles carry 116–164 words. That is enough to describe the firm, not enough
    to be retrieved for the questions people actually ask.
 4. **There is no measurement.** No analytics, no log pipeline, no prompt panel,
@@ -268,7 +268,7 @@ hygiene. Effort: S/M/L.
 | AI-01 | **No entity graph.** Only one `LegalService` node + breadcrumbs; no explicit `WebSite`, `Person`, `Service`, `FAQPage`, `sameAs`; no `@id` links between pages, lawyers and practice areas | Critical | M | `grep` across `site/` finds zero `Person`, `Service`, `FAQPage`, `WebSite`, `sameAs` |
 | AI-02 | **No Google Business Profile linkage.** No `sameAs`, no place ID, no profile URL; GBP ownership not documented | Critical | M (firm) | `site/` and `docs/` contain no GBP/place ID |
 | AI-03 | **NAP uncertainty.** Günzburg uses the Ulm phone number everywhere; the old site had a different Günzburg number; office hours are "Termine nach Vereinbarung" | High | S (firm) | `site/kontakt.html`, `site/impressum.html`; `ROADMAP.md` phase 7 |
-| AI-04 | **Practice pages are thin.** 253–302 words of unique `<main>` copy and 3 FAQs each; concept promised 500–700 words | High | M | Measured by stripping tags from `<main>` |
+| AI-04 | **Practice pages are thin.** 253–302 words of unique `<main>` copy and 3 FAQs each; concept targets 600–900 words | High | M | Measured by stripping tags from `<main>` |
 | AI-05 | **No answer-first block.** The lead is positioning copy, not a direct answer to "Wer hilft bei X in Ulm?" | Medium | S | `site/rechtsgebiete/*.html` leads |
 | AI-06 | **No freshness or reviewer signal.** No visible `Stand`, no `dateModified`, no "geprüft von" byline on practice pages | High | S | Only `barrierefreiheit.html` has a visible `Stand` |
 | AI-07 | **Thin author entities.** Team profiles 116–164 words; no `Person` schema; credentials and memberships not structured | High | M | Measured; no `Person` JSON-LD |
