@@ -1,10 +1,13 @@
 name: Deploy preview (noindex)
 
-# Publishes site/ to GitHub Pages as a *preview*.
+# Publishes site/ and docs/ to GitHub Pages as a *preview*.
 # Every page is served with <meta name="robots" content="noindex, nofollow">,
 # robots.txt contains no sitemap, and sitemap.xml is not shipped.
 # The production domain stays canonical: the <link rel="canonical"> tags still
 # point at https://hagen-kollegen.de.
+#
+# docs/ is rendered to /docs/ by scripts/build-docs.mjs. Commercial documents
+# (offer, outreach e-mail, legal checklist) are excluded by default.
 #
 # To turn this into the production deployment you would:
 #   1. add a CNAME with the real domain,
@@ -16,7 +19,11 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "docs/**"
       - "scripts/build-pages.mjs"
+      - "scripts/build-docs.mjs"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -40,6 +47,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install docs tooling
+        run: npm ci --no-audit --no-fund
+
       - name: Content gate
         run: node scripts/check.mjs
 
@@ -58,6 +68,10 @@ jobs:
           test ! -f _site/sitemap.xml
           ! grep -qi "sitemap:" _site/robots.txt
           grep -q "noindex" _site/robots.txt
+          test -f _site/docs/index.html
+          test ! -e _site/docs/06-angebot.html
+          test ! -e _site/docs/07-anschreiben.html
+          test ! -e _site/docs/legal-checklist.html
 
       - uses: actions/configure-pages@v5
 

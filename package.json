@@ -14,7 +14,8 @@
   },
   "devDependencies": {
     "@lhci/cli": "^0.14.0",
-    "html-validate": "^9.7.1"
+    "html-validate": "^9.7.1",
+    "marked": "^18.3.0"
   },
   "engines": {
     "node": ">=20"

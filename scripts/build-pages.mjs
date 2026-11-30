@@ -17,6 +17,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, dirname, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildDocs } from "./build-docs.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "site");
@@ -102,7 +103,11 @@ writeFileSync(
 // 5. do not let GitHub Pages run Jekyll over the output
 writeFileSync(join(OUT, ".nojekyll"), "");
 
-// 6. sanity check: no unprefixed root-absolute references left
+// 6. render docs/ to /docs/ (noindex, confidential documents excluded)
+const docs = buildDocs({ base, outDir: OUT });
+console.log(`  docs: ${docs.pages} pages${docs.skipped.length ? `, kept private: ${docs.skipped.join(", ")}` : ""}`);
+
+// 7. sanity check: no unprefixed root-absolute references left
 const leftovers = [];
 for (const file of walk(OUT)) {
   if (!/\.(html|css|js|webmanifest)$/.test(file)) continue;

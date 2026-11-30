@@ -210,14 +210,16 @@ Rules:
 ## 6a. Preview deployment on GitHub Pages (noindex)
 
 A clickable preview is published from this repository, so the firm can review
-the site before anything touches the production host or the DNS.
+the site before anything touches the production host or the DNS. The working
+documents are published alongside it.
 
 | | |
 | --- | --- |
-| **URL** | <https://403access.github.io/hagen-kollegen-de/> |
-| **Source** | `site/`, built by `scripts/build-pages.mjs` |
+| **Site URL** | <https://403access.github.io/hagen-kollegen-de/> |
+| **Docs URL** | <https://403access.github.io/hagen-kollegen-de/docs/> |
+| **Source** | `site/`, built by `scripts/build-pages.mjs`; `docs/*.md`, rendered by `scripts/build-docs.mjs` |
 | **Workflow** | `.github/workflows/deploy-pages.yml` (push to `main`, or manual dispatch) |
-| **Indexing** | **disabled** — `<meta name="robots" content="noindex, nofollow">` on all 17 pages, no sitemap, no sitemap entry in `robots.txt` |
+| **Indexing** | **disabled** — `<meta name="robots" content="noindex, nofollow">` on all pages, no sitemap, no sitemap entry in `robots.txt` |
 | **Canonical** | still `https://hagen-kollegen.de/…`, i.e. search engines are told where the real page is |
 | **Search Console** | not submitted, never will be |
 
@@ -233,11 +235,22 @@ How the preview build differs from production:
 5. The workflow asserts that the number of `noindex` pages equals the number of
    HTML pages before it publishes.
 
+The docs preview renders every working document to plain HTML under `/docs/`,
+with a shared sidebar and stylesheet. Cross-document links are rewritten from
+`.md` to `.html`; links to files outside the Pages artifact (`../research/`,
+`../deploy/`) point at GitHub. The three client-facing commercial documents —
+`06-angebot.md`, `07-anschreiben.md` and `legal-checklist.md` — are **excluded**
+by default, because the preview URL is public. To include them in a deliberate
+build, set `DOCS_INCLUDE_CONFIDENTIAL=1` (and adjust the assertions in the
+workflow).
+
 Notes:
 
 * The preview URL is public (GitHub Pages cannot do basic auth on a free plan).
   It is protected only by being unlinked and `noindex`. Do not put confidential
   content into it — and do not fill in the legal placeholders until go-live.
+  This is why the offer, the outreach e-mail and the legal checklist stay out of
+  the docs build.
 * To remove the preview: Settings → Pages → unpublish, or delete the workflow
   and the `gh-pages` environment. The production runbook below is unaffected.
 * To promote this pipeline to production (only if the firm wants to host on

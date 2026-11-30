@@ -35,9 +35,13 @@ they go to the firm. Working documents are in English.
 **Online preview (noindex, not the live site):**
 <https://403access.github.io/hagen-kollegen-de/>
 
-It is built from `site/` by `scripts/build-pages.mjs`, which injects
+**Documentation preview (noindex):**
+<https://403access.github.io/hagen-kollegen-de/docs/>
+
+The site preview is built from `site/` by `scripts/build-pages.mjs`, which injects
 `noindex, nofollow` on every page, ships no sitemap and rewrites URLs for the
-`/<repository>/` sub-path. Details in
+`/<repository>/` sub-path. The same run renders `docs/*.md` to `/docs/` through
+`scripts/build-docs.mjs`. Details in
 [`docs/05-hosting-and-deployment.md`](docs/05-hosting-and-deployment.md) §6a.
 
 ```bash
@@ -45,7 +49,8 @@ It is built from `site/` by `scripts/build-pages.mjs`, which injects
 cd site && python3 -m http.server 8080
 # → http://localhost:8080
 
-# build exactly what GitHub Pages serves
+# build exactly what GitHub Pages serves (site + docs)
+npm install --no-audit --no-fund   # marked, for the docs build
 BASE_PATH=/hagen-kollegen-de OUT_DIR=/tmp/preview node scripts/build-pages.mjs
 ```
 
