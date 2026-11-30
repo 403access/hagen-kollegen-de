@@ -756,18 +756,6 @@ small { font-size: var(--fs-xs); }
 .cta-phone:hover { color: var(--white); border-bottom-color: var(--white); }
 .cta-phone .icon { width: 1.4rem; height: 1.4rem; }
 
-.cta-band .engraving {
-  position: absolute;
-  right: 4%;
-  bottom: -38%;
-  width: 18rem;
-  height: auto;
-  opacity: 0.16;
-  filter: invert(1);
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
 /* 9 — Footer -------------------------------------------------------------- */
 .site-footer {
   background: var(--paper-2);

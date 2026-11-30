@@ -130,6 +130,13 @@ it says nothing about the real mobile experience (see screenshot).
   buttons were removed but their target files were never deleted from the
   frame actions.
 
+## Later addition (not part of the original site)
+
+`research/assets/minster_hd.jpeg` — a 640 × 1664, 751 KB high-resolution scan of
+the Ulm Minster engraving, supplied by the client on 2026-11-30. It replaces the
+160 px extraction from `turm.jpg` (which was a 2.5× upscale of a 2003 asset) as
+the master for the web version.
+
 ## Additional finding: `baurecht-ulm.de`
 
 A search-engine review surfaced a second domain of the same firm. Checked on the

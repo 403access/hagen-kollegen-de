@@ -15,7 +15,7 @@ inline attributes.
 | Brand red | `#CC0000` used for links and headings; the JPEG wordmark samples between `#C0001A` and `#D5051B` due to compression | `index.html`, `impress-d.html`, pixel sampling |
 | Neutrals | White background, `#D9D9D9` sidebar, `#DFDFDF` bar, `#787878` subline | `Buttons/d4.gif`, `Kopf.jpg` |
 | Motif | Faint engraving of the **Ulm Minster** as a page background | `turm.jpg` (1600 × 800, ~4 % ink coverage) |
-| Second motif | Black-and-white aerial photograph of Ulm, cropped into the header | `Kopf.jpg`, left 160 px |
+| Second motif | Black-and-white aerial photograph of Ulm, cropped into the header | `Kopf.jpg`, left 160 px (not reused) |
 | Typography | Arial / Helvetica only; headings 18 px bold red, body 12 px black | inline `<font>` tags |
 | Logo usage | Baked into a raster banner; no mark, no favicon (the "favicon" is a 113 KB renamed image) | `favicon.ico` |
 | Voice | "Herzlich Willkommen auf unserer Homepage", CV prose, third person | `startd.html`, profiles |
@@ -215,6 +215,6 @@ provable.
 | --- | --- |
 | `mark.svg`, `logo.svg`, favicons | **New**, created in this project |
 | Wordmark | **New**, set in Libre Baskerville (OFL) |
-| Minster engraving | **Existing**, extracted from `turm.jpg`, alpha-masked, cleaned |
+| Minster engraving | **Existing motif, new master.** `research/assets/minster_hd.jpeg` (640 × 1664, supplied 2026-11-30) replaces the 160 px extraction from `turm.jpg`. Background neutralised to pure white, exported at 440 × 1118 (WebP 68 KB / JPEG fallback) |
 | Portraits | **Existing**, 55–492 px only → placeholders until new photography |
 | Aerial photo | **Existing**, rights to be confirmed, not reused at launch |

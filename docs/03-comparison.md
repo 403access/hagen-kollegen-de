@@ -23,7 +23,7 @@ locally with `python3 -m http.server` and audited with Lighthouse 12 and
 | `<h1>` elements | 0 | 17 (one per page) | +17 |
 | Structured data blocks | 0 | 17 (`LegalService`, `BreadcrumbList`, `ContactPage`) | +17 |
 | Internal links to practice areas | 0 | 33 | +33 |
-| First-load weight (start page) | ~198 KB (311 KB incl. favicon) | **143 KB** | −28 % / −54 %, with 600 words of content instead of 0 |
+| First-load weight (start page) | ~198 KB (311 KB incl. favicon) | **187 KB** | −6 % / −40 %, with 600 words of content instead of 0 |
 | Requests | 13, one of them a 404 (`CSScriptLib.js`) | 10, all 200 | – |
 | JavaScript | ~14 KB GoLive runtime, dead | **2.9 KB**, all progressive | −79 % |
 | CSS | 0 (inline `<font>`) | 25.6 KB, one file | – |
@@ -35,7 +35,7 @@ locally with `python3 -m http.server` and audited with Lighthouse 12 and
 | Lighthouse Accessibility | **63** (imprint) | **100** | +37 |
 | Lighthouse Best Practices | 86 | **100** | +14 |
 | Lighthouse SEO | **82** | **100** | +18 |
-| LCP (mobile, throttled) | – | 1.9 s | – |
+| LCP (mobile, throttled) | – | 1.8 s | – |
 | CLS | – | **0** | – |
 | TBT | – | **0 ms** | – |
 | Usable at 390 px width | **no** (fixed 590 px table, clipped) | **yes** (no horizontal overflow) | – |

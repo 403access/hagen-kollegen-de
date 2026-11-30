@@ -81,7 +81,7 @@ Bau- und Architektenrecht" ersetzt.
 
 | # | Punkt | Warum | Offen |
 | --- | --- | --- | --- |
-| 5.1 | Nutzungsrechte an der **Münsterzeichnung** (`turm.jpg` → `minster.webp`) | UrhG | ☐ |
+| 5.1 | Nutzungsrechte an der **Münsterzeichnung** – neue hochauflösende Vorlage `research/assets/minster_hd.jpeg` (eingegangen am 30.11.2026) sowie die daraus erzeugten Web-Dateien | UrhG | ☐ |
 | 5.2 | Nutzungsrechte am **Luftbild** in `Kopf.jpg` (wird nicht weiterverwendet) | UrhG | ☐ |
 | 5.3 | **Porträts** in verwertbarer Auflösung (≥ 1200 px) | Darstellung, § 22 KunstUrhG | ☐ |
 | 5.4 | Freigabe der **Texte** für die fünf Rechtsgebiete | Berufsrechtliche Verantwortung (§ 43b BRAO) | ☐ |
