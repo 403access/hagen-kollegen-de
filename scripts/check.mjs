@@ -96,6 +96,57 @@ for (const file of htmlFiles) {
   if (/<script[^>]+src="https?:/.test(html)) fail(file, "third-party script");
   if (/href="#"/.test(html)) fail(file, 'empty link href="#"');
 
+  // structured data: parse it and require the entity graph per page type
+  const jsonLdBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const parsedJsonLd = [];
+  for (const [, raw] of jsonLdBlocks) {
+    try {
+      parsedJsonLd.push(JSON.parse(raw));
+    } catch {
+      fail(file, "invalid JSON-LD");
+    }
+  }
+
+  const schemaTypes = new Set();
+  for (const data of parsedJsonLd) {
+    for (const node of data["@graph"] ?? [data]) {
+      for (const type of [].concat(node["@type"] ?? [])) {
+        if (type) schemaTypes.add(type);
+      }
+    }
+  }
+
+  if (path === "/") {
+    for (const type of ["LegalService", "WebSite", "WebPage"]) {
+      if (!schemaTypes.has(type)) fail(file, `missing ${type} JSON-LD`);
+    }
+  }
+
+  if (path.startsWith("/rechtsgebiete/") && path !== "/rechtsgebiete.html") {
+    for (const type of ["WebPage", "Service", "FAQPage", "BreadcrumbList"]) {
+      if (!schemaTypes.has(type)) fail(file, `missing ${type} JSON-LD`);
+    }
+    if (!/"dateModified"\s*:/.test(html)) fail(file, "missing dateModified");
+    if (!/class="answer"/.test(html)) fail(file, "missing answer-first paragraph");
+
+    const faqCount = (html.match(/<summary>/g) || []).length;
+    if (faqCount < 6) warn(file, `only ${faqCount} FAQ entries (target: 6+)`);
+
+    const faqPage = parsedJsonLd
+      .flatMap((data) => data["@graph"] ?? [data])
+      .find((node) => node["@type"] === "FAQPage");
+    if (faqPage && (faqPage.mainEntity?.length ?? 0) !== faqCount) {
+      fail(file, `FAQPage has ${faqPage.mainEntity?.length ?? 0} entries but page has ${faqCount} <summary> blocks`);
+    }
+  }
+
+  if (path.startsWith("/team/")) {
+    for (const type of ["WebPage", "Person", "BreadcrumbList"]) {
+      if (!schemaTypes.has(type)) fail(file, `missing ${type} JSON-LD`);
+    }
+    if (!/"dateModified"\s*:/.test(html)) fail(file, "missing dateModified");
+  }
+
   // placeholder tracking (legal facts that only the firm can confirm)
   const placeholders = html.match(/data-placeholder="([^"]+)"/g) || [];
   if (placeholders.length) {

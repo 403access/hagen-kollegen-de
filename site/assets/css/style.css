@@ -680,6 +680,16 @@ small { font-size: var(--fs-xs); }
   margin-top: var(--s-4);
 }
 
+.page-head .answer {
+  max-width: 46rem;
+  margin-top: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--brand);
+  background: var(--paper-2);
+}
+
+.page-head .answer strong { color: var(--ink); }
+
 .location {
   border-top: 2px solid var(--brand);
   padding-top: var(--s-6);

@@ -143,6 +143,13 @@ These block go-live and are owned by the firm.
 
 ## Phase 8 — Go-live ⬜
 
+> Before step 1, complete the P0 search-visibility checklist in
+> [`docs/09-seo-aeo-geo-llmo.md`](docs/09-seo-aeo-geo-llmo.md) §4.3:
+> Google Business Profiles, NAP, entity graph, answer-first blocks, dates and
+> measurement baseline. These are launch inputs, not post-launch extras.
+> The technical layer is implemented; see
+> [`docs/10-search-visibility-implementation.md`](docs/10-search-visibility-implementation.md).
+
 1. Deploy to a staging host, run the full checklist, get written sign-off.
    → **done**: noindex preview at
    <https://403access.github.io/hagen-kollegen-de/> (see `05-…` §6a)
