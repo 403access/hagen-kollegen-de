@@ -1,0 +1,428 @@
+/* ==========================================================================
+   HAGEN-KOLLEGEN — alternative "Einladend" theme
+   Opt-in: <html data-theme="warm">. Loaded after style.css and only overrides
+   the tokens and components that need a softer, warmer treatment. Remove this
+   file and its <link> to drop the variant.
+   ========================================================================== */
+
+:root[data-theme="warm"] {
+  --brand: #9c2b20;
+  --brand-dark: #741e16;
+  --ink: #2d2620;
+  --ink-soft: #685c4f;
+  --paper: #f8f1e6;
+  --paper-2: #f1e5d4;
+  --line: #e6d8c5;
+  --line-strong: #cdb79c;
+  --white: #fffdf8;
+  --radius: 14px;
+  --shadow: 0 22px 50px -30px rgb(76 48 25 / 45%);
+
+  --warm-accent: #8a5a1f;
+  --warm-accent-soft: #ead6b8;
+  --warm-footer: #2e251e;
+  --warm-footer-ink: #d9c8b4;
+}
+
+/* Theme picker: comparison aid, created by main.js. These base styles apply
+   to both variants; the overrides at the end of this file adapt them. */
+.theme-picker {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.28rem;
+  background: rgb(255 255 255 / 94%);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  box-shadow: 0 18px 40px -24px rgb(21 24 28 / 55%);
+  backdrop-filter: blur(8px);
+}
+
+.theme-picker-label {
+  padding-inline: 0.55rem 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.theme-picker button {
+  min-height: 2rem;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-soft);
+}
+
+.theme-picker button:hover { color: var(--brand); }
+
+.theme-picker button[aria-pressed="true"] {
+  background: var(--brand);
+  color: var(--white);
+}
+
+/* 1 — Base ---------------------------------------------------------------- */
+:root[data-theme="warm"] body {
+  background:
+    radial-gradient(70rem 32rem at 82% -12rem, rgb(228 199 160 / 28%), transparent 70%),
+    var(--paper);
+}
+
+:root[data-theme="warm"] h1 {
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+:root[data-theme="warm"] h2 { line-height: 1.16; }
+
+/* 2 — Header -------------------------------------------------------------- */
+:root[data-theme="warm"] .site-header {
+  background: rgb(248 241 230 / 92%);
+  border-bottom-color: rgb(205 183 156 / 50%);
+  box-shadow: 0 10px 30px -30px rgb(76 48 25 / 45%);
+}
+
+:root[data-theme="warm"] .brand-sub { color: #6d5b4b; }
+
+:root[data-theme="warm"] .header-phone { color: var(--brand); }
+
+:root[data-theme="warm"] .site-nav ul { gap: 0.2rem; }
+
+:root[data-theme="warm"] .site-nav a:not(.btn) {
+  padding: 0.45rem 0.7rem;
+  border-bottom: 0;
+  border-radius: 999px;
+}
+
+:root[data-theme="warm"] .site-nav a:not(.btn):hover {
+  background: rgb(156 43 32 / 8%);
+  color: var(--brand);
+}
+
+:root[data-theme="warm"] .site-nav a[aria-current="page"] {
+  border-bottom: 0;
+  background: rgb(156 43 32 / 10%);
+}
+
+/* 3 — Hero ---------------------------------------------------------------- */
+:root[data-theme="warm"] .hero {
+  background:
+    radial-gradient(60rem 30rem at 72% 42%, rgb(232 207 172 / 42%), transparent 66%),
+    linear-gradient(180deg, #f7ecdb 0%, var(--paper) 100%);
+}
+
+:root[data-theme="warm"] .hero-inner {
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem);
+}
+
+.hero-welcome { display: none; }
+
+:root[data-theme="warm"] .hero-welcome {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: var(--warm-accent);
+  margin-bottom: 0.55rem;
+}
+
+:root[data-theme="warm"] .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  letter-spacing: 0.11em;
+}
+
+:root[data-theme="warm"] .eyebrow::before {
+  content: "";
+  width: 1.4rem;
+  height: 2px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--warm-accent);
+}
+
+:root[data-theme="warm"] .hero-lead { max-width: 32rem; }
+
+:root[data-theme="warm"] .hero-figure {
+  display: grid;
+  justify-items: center;
+  justify-self: end;
+  padding: clamp(0.8rem, 1.8vw, 1.25rem);
+  border: 1px solid rgb(255 253 248 / 70%);
+  border-left: 1px solid rgb(255 253 248 / 70%);
+  border-radius: 11rem 11rem 1.25rem 1.25rem;
+  background: linear-gradient(160deg, #f7ead8, #eedcc0);
+  box-shadow: 0 30px 60px -35px rgb(76 48 25 / 55%);
+}
+
+:root[data-theme="warm"] .hero-figure img {
+  width: min(16rem, 34vw);
+  border-radius: 10rem 10rem 0.8rem 0.8rem;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: sepia(0.45) saturate(0.9) contrast(1.02);
+}
+
+:root[data-theme="warm"] .hero-figure figcaption {
+  margin-top: 0.9rem;
+  padding-left: 0;
+  text-align: center;
+  color: #6b5541;
+  letter-spacing: 0.1em;
+}
+
+/* 4 — Facts, sections, cards --------------------------------------------- */
+:root[data-theme="warm"] .facts {
+  background: #efe1cd;
+  border-block: 1px solid #e2cfb4;
+  box-shadow: inset 0 1px 0 rgb(255 253 248 / 55%);
+}
+
+:root[data-theme="warm"] .facts li { border-left-color: #ddc7a8; }
+
+:root[data-theme="warm"] .facts span {
+  color: #755637;
+  letter-spacing: 0.1em;
+}
+
+:root[data-theme="warm"] .section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+
+:root[data-theme="warm"] .section--tight { padding-block: clamp(2.75rem, 5vw, 4.25rem); }
+
+:root[data-theme="warm"] .section--alt {
+  background: #f2e6d5;
+  border-block: 0;
+}
+
+:root[data-theme="warm"] .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+:root[data-theme="warm"] .section-head h2 { max-width: 24ch; }
+
+:root[data-theme="warm"] .card {
+  border-color: transparent;
+  border-radius: 18px;
+  padding: clamp(1.35rem, 2.5vw, 1.8rem);
+  box-shadow: 0 16px 34px -28px rgb(76 48 25 / 40%);
+}
+
+:root[data-theme="warm"] .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(90deg, var(--warm-accent), var(--brand));
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+:root[data-theme="warm"] .card:hover {
+  border-color: transparent;
+  box-shadow: 0 26px 44px -26px rgb(76 48 25 / 45%);
+  transform: translateY(-3px);
+}
+
+:root[data-theme="warm"] .card:hover::before { opacity: 1; }
+
+:root[data-theme="warm"] .card--plain {
+  background: #f2e5d3;
+  box-shadow: none;
+}
+
+:root[data-theme="warm"] .card--plain::before { display: none; }
+
+:root[data-theme="warm"] .medallion {
+  filter: none;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 10px 18px -14px rgb(76 48 25 / 55%);
+}
+
+:root[data-theme="warm"] .step {
+  border-top: 3px solid var(--warm-accent-soft);
+  padding-top: var(--s-5);
+}
+
+:root[data-theme="warm"] .step::before { color: var(--warm-accent); }
+
+/* 5 — Buttons, links, accents -------------------------------------------- */
+:root[data-theme="warm"] .btn {
+  border-radius: 999px;
+  padding-inline: 1.45rem;
+}
+
+:root[data-theme="warm"] .btn--primary {
+  box-shadow: 0 12px 24px -16px rgb(156 43 32 / 80%);
+}
+
+:root[data-theme="warm"] .btn--primary:hover { transform: translateY(-1px); }
+
+:root[data-theme="warm"] .btn--ghost { background: rgb(255 253 248 / 65%); }
+
+:root[data-theme="warm"] .btn--ghost:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+:root[data-theme="warm"] .link { text-decoration-color: rgb(156 43 32 / 35%); }
+
+:root[data-theme="warm"] .quote {
+  border-left-width: 4px;
+  border-left-color: var(--warm-accent);
+}
+
+:root[data-theme="warm"] .note {
+  background: #f2e5d3;
+  border-left-color: var(--warm-accent);
+  border-radius: 0 12px 12px 0;
+}
+
+:root[data-theme="warm"] .tag {
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="warm"] .location { border-top: 3px solid var(--warm-accent-soft); }
+
+/* 6 — Inner pages --------------------------------------------------------- */
+:root[data-theme="warm"] .page-head {
+  position: relative;
+  overflow: clip;
+  border-bottom: 0;
+  background: linear-gradient(180deg, #f6ead9 0%, var(--paper) 100%);
+  padding-block: clamp(3rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
+}
+
+:root[data-theme="warm"] .page-head > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme="warm"] .page-head::after {
+  content: "";
+  position: absolute;
+  top: -3rem;
+  right: max(0rem, calc((100vw - var(--width)) / 2 - 2rem));
+  width: min(26rem, 35vw);
+  height: calc(100% + 6rem);
+  background: url("../img/minster.webp") no-repeat right top / contain;
+  opacity: 0.055;
+  filter: sepia(1) saturate(1.2);
+  pointer-events: none;
+}
+
+:root[data-theme="warm"] .page-head .answer {
+  background: rgb(255 253 248 / 68%);
+  border-left-color: var(--warm-accent);
+  border-radius: 0 14px 14px 0;
+}
+
+:root[data-theme="warm"] .sidebar-card {
+  border-top: 3px solid var(--warm-accent);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -34px rgb(76 48 25 / 45%);
+}
+
+:root[data-theme="warm"] .faq summary::after { color: var(--warm-accent); }
+
+/* 7 — CTA band ------------------------------------------------------------ */
+:root[data-theme="warm"] .cta-band {
+  background: transparent;
+  padding-block: clamp(1rem, 3vw, 2.5rem);
+}
+
+:root[data-theme="warm"] .cta-band .wrap {
+  width: calc(100% - 2 * var(--gutter));
+  border-radius: 26px;
+  padding: clamp(2rem, 4vw, 3rem);
+  background:
+    radial-gradient(30rem 16rem at 88% 0%, rgb(197 132 78 / 35%), transparent 70%),
+    linear-gradient(135deg, #a53225, #741e16);
+  box-shadow: 0 32px 60px -38px rgb(76 48 25 / 65%);
+}
+
+:root[data-theme="warm"] .cta-band h2 { color: #fff8ef; }
+
+:root[data-theme="warm"] .cta-band p { color: rgb(255 248 239 / 82%); }
+
+/* 8 — Footer -------------------------------------------------------------- */
+:root[data-theme="warm"] .site-footer {
+  background: var(--warm-footer);
+  border-top: 0;
+  color: var(--warm-footer-ink);
+}
+
+:root[data-theme="warm"] .site-footer .brand-mark { color: #d99a5b; }
+
+:root[data-theme="warm"] .site-footer .brand-name { color: #fff6e9; }
+
+:root[data-theme="warm"] .site-footer .brand-sub { color: #bfae9a; }
+
+:root[data-theme="warm"] .footer-claim { color: #fff6e9; }
+
+:root[data-theme="warm"] .footer-grid address,
+:root[data-theme="warm"] .footer-grid h2,
+:root[data-theme="warm"] .footer-links a,
+:root[data-theme="warm"] .footer-legal a,
+:root[data-theme="warm"] .footer-legal {
+  color: var(--warm-footer-ink);
+}
+
+:root[data-theme="warm"] .footer-grid h2 { color: #e9d6bf; }
+
+:root[data-theme="warm"] .footer-links a:hover,
+:root[data-theme="warm"] .footer-legal a:hover { color: #fff6e9; }
+
+:root[data-theme="warm"] .footer-legal { border-top-color: rgb(255 246 233 / 16%); }
+
+:root[data-theme="warm"] .privacy-badge .icon { color: #d9a86a; }
+
+/* 9 — Forms --------------------------------------------------------------- */
+:root[data-theme="warm"] .field input,
+:root[data-theme="warm"] .field select,
+:root[data-theme="warm"] .field textarea { border-radius: 12px; }
+
+:root[data-theme="warm"] .field input:focus,
+:root[data-theme="warm"] .field select:focus,
+:root[data-theme="warm"] .field textarea:focus {
+  box-shadow: 0 0 0 3px rgb(156 43 32 / 15%);
+}
+
+/* 10 — Theme picker ------------------------------------------------------- */
+:root[data-theme="warm"] .theme-picker {
+  background: rgb(255 253 248 / 94%);
+  border-color: var(--line-strong);
+  box-shadow: 0 20px 44px -26px rgb(76 48 25 / 55%);
+}
+
+:root[data-theme="warm"] .theme-picker-label { color: #7a5a3a; }
+
+/* 11 — Responsive --------------------------------------------------------- */
+@media (max-width: 56rem) {
+  :root[data-theme="warm"] .hero-figure {
+    justify-self: center;
+    margin-top: var(--s-8);
+    padding: 0.9rem;
+    border-radius: 9rem 9rem 1rem 1rem;
+  }
+
+  :root[data-theme="warm"] .hero-figure img {
+    width: min(14rem, 55vw);
+    border-radius: 8rem 8rem 0.7rem 0.7rem;
+  }
+
+  :root[data-theme="warm"] .page-head::after { display: none; }
+
+  :root[data-theme="warm"] .cta-band .wrap {
+    width: calc(100% - 2rem);
+  }
+}

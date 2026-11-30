@@ -58,6 +58,20 @@ BASE_PATH=/hagen-kollegen-de OUT_DIR=/tmp/preview node scripts/build-pages.mjs
 `file://` also works for most pages, but absolute paths (`/assets/...`) need a
 server.
 
+## Design variants: Klassisch / Einladend
+
+The editorial theme remains the default. A warmer, more welcoming alternative
+is included for side-by-side comparison:
+
+- switch it on any page with the floating **Ansicht** picker,
+- or link directly to `?theme=warm` (and `?theme=classic` to go back).
+
+The choice is stored in `localStorage` and applied before first paint. The
+variant lives in `site/assets/css/theme-warm.css` and is activated by
+`data-theme="warm"` on `<html>`; the picker is created by
+`site/assets/js/main.js`. To remove the variant, delete the stylesheet and its
+`<link>`, then remove the theme-picker block from `main.js`.
+
 ## Quality gates
 
 ```bash

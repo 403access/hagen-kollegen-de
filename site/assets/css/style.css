@@ -770,7 +770,8 @@ small { font-size: var(--fs-xs); }
 .site-footer {
   background: var(--paper-2);
   border-top: 1px solid var(--line);
-  padding-block: var(--s-12) var(--s-6);
+  /* extra bottom room so the floating theme picker never covers the legal row */
+  padding-block: var(--s-12) calc(var(--s-6) + 2.5rem);
   font-size: var(--fs-sm);
 }
 
@@ -1094,6 +1095,7 @@ hr {
   .footer-links,
   .sidebar-card,
   .skip-link,
+  .theme-picker,
   .hero-figure { display: none !important; }
 
   body { background: #fff; color: #000; font-size: 11pt; }
@@ -1191,6 +1193,14 @@ hr {
   .brand-name { font-size: 0.95rem; letter-spacing: 0.04em; }
   .brand-sub { font-size: 0.5rem; letter-spacing: 0.28em; }
   .brand-mark { width: 1.8rem; height: 2.4rem; }
+
+  .theme-picker {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .theme-picker-label { display: none; }
 
   .hero-actions .btn { width: 100%; }
 

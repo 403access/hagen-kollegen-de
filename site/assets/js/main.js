@@ -36,9 +36,76 @@
     });
   }
 
+  /* --- theme picker ----------------------------------------------------- */
+  var root = document.documentElement;
+  var THEME_KEY = "hk-theme";
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var choiceButtons = [];
+
+  var picker = document.createElement("div");
+  picker.className = "theme-picker";
+  picker.setAttribute("role", "group");
+  picker.setAttribute("aria-label", "Darstellung wählen");
+
+  var pickerLabel = document.createElement("span");
+  pickerLabel.className = "theme-picker-label";
+  pickerLabel.textContent = "Ansicht";
+  picker.appendChild(pickerLabel);
+
+  [["classic", "Klassisch"], ["warm", "Einladend"]].forEach(function (pair) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("data-theme-choice", pair[0]);
+    button.setAttribute("aria-pressed", "false");
+    button.textContent = pair[1];
+    picker.appendChild(button);
+    choiceButtons.push(button);
+  });
+
+  document.body.appendChild(picker);
+
+  var applyTheme = function (theme, persist, updateUrl) {
+    if (theme === "warm") root.setAttribute("data-theme", "warm");
+    else root.removeAttribute("data-theme");
+
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "warm" ? "#f8f1e6" : "#a5121f");
+    }
+
+    choiceButtons.forEach(function (button) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.getAttribute("data-theme-choice") === theme)
+      );
+    });
+
+    try {
+      if (persist) localStorage.setItem(THEME_KEY, theme);
+    } catch (error) { /* storage can be disabled */ }
+
+    if (!updateUrl) return;
+    try {
+      var url = new URL(window.location.href);
+      if (theme === "warm") url.searchParams.set("theme", "warm");
+      else url.searchParams.delete("theme");
+      history.replaceState(null, "", url);
+    } catch (error) { /* history API unavailable */ }
+  };
+
+  picker.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-theme-choice]");
+    if (button) applyTheme(button.getAttribute("data-theme-choice"), true, true);
+  });
+
+  var linkedTheme = new URLSearchParams(window.location.search).get("theme");
+  if (linkedTheme === "warm" || linkedTheme === "classic") {
+    applyTheme(linkedTheme, true, false);
+  } else {
+    applyTheme(root.getAttribute("data-theme") === "warm" ? "warm" : "classic", false, false);
+  }
+
   /* --- contact form ----------------------------------------------------- */
   var form = document.querySelector("[data-contact-form]");
-
   if (form) {
     var status = form.querySelector(".form-status");
     var recipient = form.getAttribute("data-recipient") || "info@hagen-kollegen.de";
