@@ -81,7 +81,9 @@ scripts/              local dev + CI checks
 
 Everything that can be built without the firm is complete and committed:
 17 pages, CI green, Lighthouse 100 across all four categories, deployment and
-handover documented.
+handover documented. The search-visibility P0 layer is implemented too: linked
+entity graph, answer-first blocks, FAQ markup, crawler policy and intake
+attribution (see [`docs/10-search-visibility-implementation.md`](docs/10-search-visibility-implementation.md)).
 What is open is listed in [`ROADMAP.md`](ROADMAP.md) phase 7 — it is all
 firm-side information (legal data, portraits, sign-offs) plus the go-live
 window.

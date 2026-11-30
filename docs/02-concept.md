@@ -264,23 +264,60 @@ Degrades gracefully to a readable document without CSS.
 
 ---
 
-## 9. SEO strategy
+## 9. Search strategy: SEO, AEO and GEO
 
 * **One intent per URL.** 17 pages, each with a unique `<title>` (≤ 60 chars),
   `meta description` (≤ 155 chars), canonical and OG tags.
+* **Entity graph, not disconnected pages.** The home page carries
+  `LegalService` + `Organization`, `WebSite` and `WebPage`; team profiles carry
+  `Person`; practice pages carry `Service` and `FAQPage`; all are joined by
+  stable `@id` values. `Attorney` is not used for people — in schema.org it is
+  an organisation type, not a job title.
+* **Answer-first.** Each practice page opens with a 40–60 word "Kurz gesagt"
+  passage that answers the main question, names the audience and the place, and
+  ends with a next step. It is visible HTML, not a hidden block.
+* **Questions, not keywords.** Each practice page has 6–8 real questions with
+  direct answers, marked up as `FAQPage`. The text must match the visible
+  accordion; no invented Q&As.
 * **Local signals.** Full NAP for both offices on `/kontakt.html`, consistent
-  with the imprint, `LegalService` + `Attorney` + `Person` JSON-LD, links to
-  OpenStreetMap, opening hours where confirmed.
-* **Internal linking.** Home → practice areas → lawyer → contact; every
-  practice-area page cross-links the other four; breadcrumbs with
-  `BreadcrumbList`.
-* **Technical.** `sitemap.xml`, `robots.txt`, 301 map, trailing-slash policy,
-  lowercase URLs, no parameters, no duplicate hostnames.
-* **Content depth.** Each practice-area page has 500–700 words of specific,
-  non-boilerplate text — enough to rank without becoming a legal encyclopedia.
-* **Measurement.** Google Search Console + Bing Webmaster Tools (free, no
-  tracking script on the site). No analytics at launch; if desired later, a
-  self-hosted, cookieless instance — never a third-party pixel.
+  with the imprint, `areaServed` in `Service`, `sameAs` to verified profiles,
+  links to OpenStreetMap, and a claimed Google Business Profile for each office.
+* **Technical.** `sitemap.xml`, `robots.txt` with a documented AI crawler policy,
+  301 map, trailing-slash policy, lowercase URLs, no parameters, no duplicate
+  hostnames.
+* **Content depth.** Target 600–900 words of specific, non-boilerplate text per
+  practice page after legal review. The launch version ships the answer block
+  and the existing Q&As; the expansion is tracked in
+  [`10-search-visibility-implementation.md`](10-search-visibility-implementation.md).
+* **Measurement.** Google Search Console + Bing Webmaster Tools, server-log
+  analysis for AI crawler and referrer traffic, a quarterly prompt panel, and the
+  optional intake-source field. No analytics or third-party pixel at launch; if
+  desired later, a self-hosted, cookieless instance.
+
+### 9.1 Where AI search fits
+
+Generative engines run the same pipeline as classic search, with two extra steps:
+they rewrite the question, retrieve a candidate set, synthesise an answer and
+cite only a few sources. The practical consequences:
+
+* **SEO still gates everything.** If the page is not crawled, indexed and
+  retrieved, its schema and formatting do not matter.
+* **AEO is the answer layer.** Short, self-contained passages and question-shaped
+  FAQs are easier to extract.
+* **GEO is the citation layer.** Relevance, entity clarity, dates and
+  corroboration decide whether the passage survives reranking and is quoted.
+* **LLMO is mostly brand memory.** It is not a separate technical discipline;
+  it depends on the entity graph and off-site corroboration.
+
+The priorities are therefore retrieval, entity, answer-first content, local
+corroboration and measurement — in that order. The full analysis is in
+[`09-seo-aeo-geo-llmo.md`](09-seo-aeo-geo-llmo.md); the implemented P0 layer is
+documented in
+[`10-search-visibility-implementation.md`](10-search-visibility-implementation.md).
+
+**Deliberately excluded:** `llms.txt` as a ranking lever, bulk AI-generated
+articles, fake review or rating markup, and blocking search crawlers to "protect"
+public marketing content.
 
 Example metadata:
 

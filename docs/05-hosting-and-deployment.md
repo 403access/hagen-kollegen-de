@@ -320,7 +320,7 @@ Rollback does **not** touch DNS, so it takes effect immediately. Keep
 
 ## 8. Go-live checklist
 
-- [ ] All 5 legal placeholders replaced and approved
+- [ ] All legal placeholders replaced and approved (5 imprint, 2 privacy)
 - [ ] Hoster name and log retention in the privacy policy
 - [ ] Portraits delivered or placeholders accepted for launch
 - [ ] Practice-area copy approved by the responsible lawyer
@@ -331,6 +331,10 @@ Rollback does **not** touch DNS, so it takes effect immediately. Keep
 - [ ] Compression and cache headers active
 - [ ] Sitemap submitted to Google and Bing
 - [ ] Google Business Profile updated with the new URL
+- [ ] `robots.txt` crawler policy live: search/answer bots allowed, training decision recorded
+- [ ] JSON-LD validated on production with Rich Results Test and schema.org validator
+- [ ] Access log records user agent and referrer; AI crawler/referrer review scheduled
+- [ ] Answer-first blocks and FAQ copy approved by the responsible lawyer
 - [ ] DMARC `p=none` active, reports monitored
 - [ ] Backups: confirm the hoster's schedule and restore procedure
 - [ ] Handover call done, credentials transferred (§9)
@@ -353,6 +357,7 @@ Rollback does **not** touch DNS, so it takes effect immediately. Keep
 | Fonts | Firm | `site/assets/fonts/` | SIL OFL, self-hosted, redistribution allowed |
 | Images | Firm | `site/assets/img/` | Minster drawing: rights to confirm |
 | Analytics / Search Console | Firm | Google account | Add the agency as a user, not the other way round |
+| Google Business Profile (Ulm, Günzburg) | Firm | Google account | Claimed/verified; add the agency as manager only if retained |
 
 ### 9.2 Who does what
 
@@ -364,14 +369,15 @@ Rollback does **not** touch DNS, so it takes effect immediately. Keep
 | Deployments | ✓ (script) | on request |
 | Security updates of the toolchain | – | ✓ (CI only, no runtime) |
 | Monthly check of Search Console | ✓ | ✓ |
+| AI crawler/referrer log review and prompt panel | – | ✓ (care plan) |
 | Annual review of imprint and privacy | ✓ | ✓ |
 
 ### 9.3 Maintenance calendar
 
 | When | What |
 | --- | --- |
-| Monthly | Uptime + TLS expiry check, 404 log review, Search Console errors |
-| Quarterly | `npm audit`, update `html-validate`/`lhci`, re-run Lighthouse |
+| Monthly | Uptime + TLS expiry check, 404 log review, Search Console errors, AI crawler/referrer log review, prompt panel |
+| Quarterly | `npm audit`, update `html-validate`/`lhci`, re-run Lighthouse, refresh the top content pages |
 | Yearly | Review imprint, privacy policy, insurance details, professional titles |
 | On change | New lawyer, new office, new practice area → update team, imprint, sitemap |
 

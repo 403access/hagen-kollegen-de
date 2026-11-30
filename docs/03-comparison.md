@@ -21,12 +21,16 @@ locally with `python3 -m http.server` and audited with Lighthouse 12 and
 | Unique page titles | 2 | 17 | +15 |
 | Meta descriptions | 0 | 16 | +16 |
 | `<h1>` elements | 0 | 17 (one per page) | +17 |
-| Structured data blocks | 0 | 17 (`LegalService`, `BreadcrumbList`, `ContactPage`) | +17 |
+| Structured data blocks | 0 | 10 core pages with a linked graph (`LegalService`, `WebSite`, `Person`, `Service`, `FAQPage`); breadcrumbs on the rest | +10 |
+| Answer-first blocks | 0 | 5 (40–45 words each) | +5 |
+| FAQ Q&As | 0 | 15 (3 per practice page; target 6–8) | +15 |
+| AI crawler policy | none | documented in `robots.txt` | – |
+| Intake attribution | none | optional source field incl. AI assistant | – |
 | Internal links to practice areas | 0 | 33 | +33 |
 | First-load weight (start page) | ~198 KB (311 KB incl. favicon) | **187 KB** | −6 % / −40 %, with 600 words of content instead of 0 |
 | Requests | 13, one of them a 404 (`CSScriptLib.js`) | 10, all 200 | – |
 | JavaScript | ~14 KB GoLive runtime, dead | **2.9 KB**, all progressive | −79 % |
-| CSS | 0 (inline `<font>`) | 25.6 KB, one file | – |
+| CSS | 0 (inline `<font>`) | 25.8 KB, one file | – |
 | Favicon | **113 KB** | 0.7 KB SVG + 4 KB PNG | −96 % |
 | Third-party requests | 0 | **0** | equal |
 | Cookies | 0 | **0** | equal |
@@ -61,6 +65,11 @@ than the scores.
 | Descriptions | none | unique, 120–160 chars |
 | Canonicals | none | absolute, self-referencing |
 | Sitemap / robots | 404 / 404 | present and validated by CI |
+| Structured data | none | linked `LegalService`/`WebSite`/`Person`/`Service`/`FAQPage` graph with stable `@id`s |
+| Answer-first content | none | 40–45 word "Kurz gesagt" block on every practice page |
+| FAQ markup | none | 15 visible Q&As marked up as `FAQPage` |
+| AI crawler policy | none | search/answer crawlers allowed; training documented and reviewed yearly |
+| Local entity data | inconsistent NAP, no GBP linkage | NAP on site; GBP and `sameAs` remain firm-dependent |
 | Legacy URLs | 404 | 301 map, path-preserving for `hagen-ra.de` |
 | Duplicate hosts | `test.` public, 302s | `test.` removed from DNS, 301 to apex |
 
@@ -123,7 +132,8 @@ than the scores.
 | --- | --- | --- |
 | Build | none, hand-edited GoLive output | none, hand-editable HTML |
 | Dependencies | Adobe GoLive runtime (dead) | zero at runtime; three dev tools in CI |
-| Checks | none | HTML validation, content/SEO/a11y/link checks, Lighthouse budget |
+| Checks | none | HTML validation, content/SEO/a11y/link checks, JSON-LD and answer-block checks, Lighthouse budget |
+| Search visibility | none | entity graph, crawler policy, intake attribution and a measurement plan (prompt panel, logs, GSC/Bing) |
 | Change cost | high (frames + tables + fonts) | low (one CSS file, copy blocks) |
 | Rollback | unknown | keep previous `DocumentRoot`, one directive |
 
@@ -161,7 +171,7 @@ These are known, documented and owned:
 
 ```bash
 npm install
-node scripts/check.mjs          # 17 pages, 0 errors, 2 placeholder warnings
+node scripts/check.mjs          # 17 pages, 0 errors; warnings listed in 08-qa.md
 npx html-validate "site/**/*.html"
 npx lhci autorun                # budget assertions on 3 templates
 ```

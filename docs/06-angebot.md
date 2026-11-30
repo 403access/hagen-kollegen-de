@@ -6,8 +6,8 @@
 | --- | --- |
 | **Anbieter** | [Name / Firma], [Straße], [PLZ Ort], [Telefon], [E-Mail] |
 | **Angebotsnummer** | 2026-11-HK-01 |
-| **Datum** | 29. November 2026 |
-| **Gültig bis** | 29. Dezember 2026 |
+| **Datum** | 30. November 2026 |
+| **Gültig bis** | 30. Dezember 2026 |
 | **Kunde** | HAGEN-KOLLEGEN Rechtsanwälte, Frauengraben 12, 89073 Ulm |
 
 ---
@@ -47,7 +47,9 @@ Dokument bei (`01-analysis.md`) und ist Grundlage der folgenden Leistungen.
 
 Eine Website, die
 
-1. bei Google für die eigenen Rechtsgebiete und Standorte gefunden wird,
+1. bei Google für die eigenen Rechtsgebiete und Standorte gefunden wird und
+   KI-Assistenten klare, strukturierte Informationen über Kanzlei, Team und
+   Rechtsgebiete erhalten,
 2. auf jedem Gerät in wenigen Sekunden lesbar ist und zur Kontaktaufnahme führt,
 3. rechtlich belastbar ist – Impressum, Datenschutz und Berufsrecht,
 4. ohne Content-Management-System und ohne laufende Lizenzkosten auskommt.
@@ -65,14 +67,20 @@ Eine Website, die
 | 5 | **Inhalte** | Texte für Startseite, Kanzlei, fünf Rechtsgebiete und Kontakt; Überarbeitung der Anwaltsprofile; SEO-Titel und -Beschreibungen für alle Seiten |
 | 6 | **Rechtstexte** | Struktur und Formulierung für Impressum (§ 5 DDG, § 18 MStV, DL-InfoV), Datenschutz (Art. 13 DSGVO) und Barrierefreiheitserklärung; Kennzeichnung der Angaben, die nur die Kanzlei liefern kann |
 | 7 | **Barrierefreiheit** | WCAG 2.2 AA: Tastaturbedienung, Kontraste, Alternativtexte, Skalierbarkeit, Formularbeschriftung |
-| 8 | **Technisches SEO** | Eindeutige Titel, Beschreibungen, Canonicals, strukturierte Daten, Sitemap, robots.txt, 301-Weiterleitungen aller Altadressen |
-| 9 | **Qualitätssicherung** | Automatische Prüfung von HTML, Links, Inhalten und Lighthouse-Budget; dokumentierte Ergebnisse (Lighthouse mobil 99/100/100/100) |
-| 10 | **Deployment** | Konfiguration für den bestehenden Host, Bereitstellungsskript, Rauchtest, Rollback-Anleitung |
-| 11 | **Übergabe** | Dokumentation (Aufbau, Wartung, Änderungsanleitung), Übergabegespräch (60 Minuten), Übergabe aller Zugänge und Dateien |
+| 8 | **Technisches SEO** | Eindeutige Titel, Beschreibungen, Canonicals, Sitemap, robots.txt mit Crawler-Policy, 301-Weiterleitungen aller Altadressen |
+| 9 | **AI-Suchmaschinen-Grundlagen** | Verknüpfter Entity-Graph (`LegalService`, `Person`, `Service`, `FAQPage`), 40–60-Wort-Antwortblöcke, FAQ-Struktur, optionales Herkunftsfeld im Kontaktformular, Messkonzept für KI-Antworten |
+| 10 | **Qualitätssicherung** | Automatische Prüfung von HTML, Links, Inhalten, strukturierten Daten und Lighthouse-Budget; dokumentierte Ergebnisse (Lighthouse mobil 100/100/100/100) |
+| 11 | **Deployment** | Konfiguration für den bestehenden Host, Bereitstellungsskript, Rauchtest, Rollback-Anleitung |
+| 12 | **Übergabe** | Dokumentation (Aufbau, Wartung, Änderungsanleitung), Übergabegespräch (60 Minuten), Übergabe aller Zugänge und Dateien |
+
+Die AI-Suchmaschinen-Grundlagen sind im Festpreis enthalten. Google-Business-Profile,
+die Bestätigung der Standortdaten (NAP) und die juristische Freigabe der
+Antworttexte sind Voraussetzungen für lokale Sichtbarkeit; das GBP-Setup ist als
+Option kalkuliert.
 
 **Nicht enthalten** sind: Fotoproduktion, englische Sprachversion, Online-Terminbuchung,
-Mandantenportal, Newsletter, laufende Betreuung, bezahlte Werbung sowie
-Rechtsberatung im Einzelfall.
+Mandantenportal, Newsletter, laufende Betreuung (siehe Optionen), bezahlte Werbung,
+eigenständige KI-Sichtbarkeitskampagnen sowie Rechtsberatung im Einzelfall.
 
 ---
 
@@ -103,7 +111,7 @@ Zahlungsziel: 14 Tage nach Rechnungsstellung.
 | **Englische Sprachversion** (5 Kernseiten, übersetzt und geprüft) | 1.900 € netto | Sinnvoll bei internationaler Bau- und Immobilienklientel |
 | **Betreuung** (monatlich: Updates, TLS- und Backup-Kontrolle, 1 Stunde Inhaltsänderungen, Reporting) | 89 € netto/Monat, 12 Monate | Kündbar mit 3 Monaten Frist |
 | **Zusätzliche Inhaltsseiten** (z. B. Fachartikel, Standortseite Günzburg) | 290 € netto je Seite | Nach Aufwand, vorab abgestimmt |
-| **Google-Business-Profil** für beide Standorte einrichten und optimieren | 450 € netto | Einmalig, inklusive NAP-Abgleich |
+| **Google-Business-Profil** für beide Standorte einrichten und optimieren | 450 € netto | Einmalig, inklusive NAP-Abgleich; Voraussetzung für lokale KI-Antworten |
 | **Domain-Konsolidierung** `baurecht-ulm.de` (301, CMS-Kündigung begleiten) | 350 € netto | Verhindert, dass alte Links ins Leere laufen |
 
 ---
@@ -163,6 +171,10 @@ Bei Verzögerungen verschiebt sich der Zeitplan entsprechend.
    Datenschutz.
 3. **Überprüfbar.** Jede Änderung durchläuft automatische Prüfungen; die
    Lighthouse-Werte sind Teil der Abnahme, nicht ein Versprechen.
+4. **Anschlussfähig an KI-Antworten.** Die Seite ist so strukturiert, dass
+   Suchmaschinen und KI-Assistenten Kanzlei, Personen, Rechtsgebiete und häufige
+   Fragen eindeutig zuordnen können – ohne separate „GEO"-Dateien oder
+   Marketing-Tricks.
 
 ---
 
@@ -178,4 +190,7 @@ dem Betreff „Annahme Angebot 2026-11-HK-01".
 
 ---
 
-*Anlagen: Analyse (`01-analysis.md`), Konzept (`02-concept.md`), Vorher-Nachher-Vergleich (`03-comparison.md`)*
+*Anlagen: Analyse (`01-analysis.md`), Konzept (`02-concept.md`),
+Vorher-Nachher-Vergleich (`03-comparison.md`). Die AI-Suchmaschinen-Analyse
+(`09-seo-aeo-geo-llmo.md`) und der Umsetzungsbericht
+(`10-search-visibility-implementation.md`) liegen auf Wunsch bei.*

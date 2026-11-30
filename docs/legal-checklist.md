@@ -6,7 +6,7 @@ die von außen nicht überprüfbar sind. Jeder offene Punkt ist im Quellcode mit
 (`node scripts/check.mjs --strict`) verweigert die Veröffentlichung, solange
 einer dieser Punkte offen ist.
 
-**Stand:** 29. November 2026
+**Stand:** 30. November 2026
 **Verantwortlich für die Freigabe:** ______________________
 
 ---
@@ -41,6 +41,8 @@ einer dieser Punkte offen ist.
 | 2.3 | Sind die Mitgliedschaften (ARGE Baurecht, Centrum für Tiefbaurecht, DAV, Juristentag, Verein für normengerechtes Bauen) aktuell? | § 43b BRAO: Werbung muss zutreffend sein | ☐ ja<br>☐ Änderungen: ______ |
 | 2.4 | Sind die Werdegangsangaben (Studium, Referendariat, Examina) korrekt und dürfen sie veröffentlicht werden? | Persönlichkeitsrecht, Datenminimierung | ☐ ja<br>☐ Änderungen: ______ |
 | 2.5 | Einverständnis zur Veröffentlichung der Porträts und der Zitate? | § 22 KunstUrhG, DSGVO | ☐ ja, alle drei<br>☐ Ausnahme: ______ |
+| 2.6 | Freigabe der „Kurz gesagt"-Absätze und der FAQ-Antworten auf den fünf Rechtsgebiete-Seiten | § 43b BRAO: Werbung muss zutreffend und sachlich sein | ☐ freigegeben<br>☐ Änderungen: ______ |
+| 2.7 | Freigabe der optionalen Herkunftsangabe im Kontaktformular und der zugehörigen Datenschutzformulierung | Art. 6 Abs. 1 lit. f DSGVO; Transparenz nach Art. 13 DSGVO | ☐ freigegeben<br>☐ Änderungen: ______ |
 
 **Bereits korrigiert:** Das Geburtsdatum von Peter Schneider wurde entfernt
 (Datenminimierung, Art. 5 Abs. 1 lit. c DSGVO). Die Bezeichnung „Fachanwalt für
@@ -60,6 +62,7 @@ Bau- und Architektenrecht" ersetzt.
 | 3.5 | **Datenschutzbeauftragter** | Art. 37 DSGVO | Der Entwurf geht davon aus, dass keiner bestellt ist (bei < 20 Personen mit ständiger Verarbeitung regelmäßig nicht erforderlich). Bitte bestätigen. | ☐ |
 | 3.6 | **Aufbewahrungsfristen Handakten** | § 50 BRAO | Im Entwurf: sechs Jahre, steuerrechtlich bis zu zehn | ☐ |
 | 3.7 | **Keine Cookies, kein Tracking** | TDDDG § 25 | Bestätigen, dass keine Analyse-Tools eingesetzt werden sollen. Falls doch: Einwilligung nötig, Entwurf anpassen. | ☐ |
+| 3.8 | **Herkunftsangabe im Kontaktformular** | Art. 6 Abs. 1 lit. f, Art. 13 DSGVO | Die Angabe ist optional. Bestätigen, dass sie zur Verbesserung der Kommunikationswege ausgewertet werden darf; Formulierung im Datenschutztext prüfen. | ☐ |
 
 ---
 
@@ -74,6 +77,7 @@ Bau- und Architektenrecht" ersetzt.
 | 4.5 | **test.hagen-kollegen.de** aus dem DNS entfernen oder schützen | Doppelter Inhalt, Informationsoffenlegung | Kanzlei / IT | ☐ |
 | 4.6 | **Backups** prüfen und Wiederherstellung einmal testen | § 32 DSGVO | Hoster | ☐ |
 | 4.7 | **Zugänge** auf die Kanzlei umstellen (Domain, DNS, Hosting) | Kontrolle über das eigene Angebot | Kanzlei | ☐ |
+| 4.8 | **AI-Crawler-Policy** in `robots.txt` freigeben | Such-/Antwort-Bots erlaubt; Training derzeit erlaubt, jährliche Überprüfung | Kanzlei / IT | ☐ |
 
 ---
 
@@ -116,6 +120,8 @@ BFSG regelmäßig, inklusive Barrierefreiheitserklärung nach § 14 BFSG.
 | Die oben genannten Angaben sind vollständig und richtig. | ☐ |
 | Die Rechtstexte (Impressum, Datenschutz, Barrierefreiheit) wurden geprüft und freigegeben. | ☐ |
 | Die Inhalte der Rechtsgebiete wurden fachlich freigegeben. | ☐ |
+| Die Antwortblöcke, FAQ-Antworten und die Herkunftsangabe im Formular wurden freigegeben. | ☐ |
+| Die AI-Crawler-Policy wurde zur Kenntnis genommen und freigegeben. | ☐ |
 | Die Porträts und Zitate dürfen veröffentlicht werden. | ☐ |
 | Der Livegang ist freigegeben. | ☐ |
 

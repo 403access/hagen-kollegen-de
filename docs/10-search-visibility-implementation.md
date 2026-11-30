@@ -18,7 +18,8 @@ the graph from silently disappearing.
 
 No page URLs, titles, descriptions, visible legal text (other than one privacy
 sentence) or design layouts were changed. The visible additions are small and
-consistent with the existing design.
+consistent with the existing design. The offer, outreach, concept, comparison,
+hosting, QA and legal-checklist documents were aligned in the same branch.
 
 | Area | Status | Where |
 | --- | --- | --- |
@@ -307,8 +308,20 @@ migration cost.
 | `site/assets/css/style.css` | Answer-block styling |
 | `site/assets/js/main.js` | Include the source field in the prepared e-mail |
 | `scripts/check.mjs` | JSON-LD, answer-block, date and FAQ-count checks |
-| `README.md` | Link to this document |
-| `ROADMAP.md` | Link to the P0 checklist (already added with the analysis) |
+| `README.md` | Link to this document and the P0 status |
+| `ROADMAP.md` | P0 workstream, structured-data gate, firm approvals, post-launch AI measurement |
+| `docs/02-concept.md` | Search strategy rewritten for SEO/AEO/GEO; `Attorney` corrected to `Person` |
+| `docs/03-comparison.md` | Before/after rows for entity graph, answer blocks, FAQ markup, crawler policy and intake attribution |
+| `docs/05-hosting-and-deployment.md` | Go-live checks for crawler policy, JSON-LD and log review; GBP handover; AI maintenance cadence |
+| `docs/06-angebot.md` | Scope item and value proposition for AI-search basics; dates and Lighthouse figure corrected |
+| `docs/07-anschreiben.md` | One AI-search sentence; price sentence includes the AI basics |
+| `docs/08-qa.md` | Structured-data checks, search-visibility results, new manual checks and CLS note |
+| `docs/legal-checklist.md` | Sign-off for answer blocks, FAQs, intake-source privacy sentence and crawler policy |
+
+The documentation changes are descriptive: they record what the site now does,
+what remains firm-dependent, and what the offer includes. They do not add a new
+commercial scope beyond the fixed-price relaunch; the Google Business Profile
+remains the separately priced option.
 
 ---
 
