@@ -10,6 +10,8 @@ between November 2023 and November 2026
 `noindex, nofollow` and ships no sitemap. As of the last retrieval documented in
 [`01-analysis.md`](01-analysis.md), the public domain still serves the old
 frameset.
+**Implementation status:** the P0 technical layer is implemented; see
+[`10-search-visibility-implementation.md`](10-search-visibility-implementation.md).
 
 ---
 

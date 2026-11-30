@@ -28,43 +28,141 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "@id": "https://hagen-kollegen.de/#kanzlei",
-  "name": "HAGEN-KOLLEGEN Rechtsanwälte",
-  "url": "https://hagen-kollegen.de/",
-  "logo": "https://hagen-kollegen.de/assets/img/logo.svg",
-  "image": "https://hagen-kollegen.de/assets/img/og-default.png",
-  "description": "Rechtsanwaltskanzlei in Ulm und Günzburg mit den Schwerpunkten Bau- und Architektenrecht, Verwaltungsrecht, Familienrecht, Mietrecht und Strafrecht.",
-  "telephone": "+49 731 67080",
-  "faxNumber": "+49 731 67079",
-  "email": "info@hagen-kollegen.de",
-  "address": [
+  "@graph": [
     {
-      "@type": "PostalAddress",
-      "streetAddress": "Frauengraben 12",
-      "postalCode": "89073",
-      "addressLocality": "Ulm",
-      "addressRegion": "Baden-Württemberg",
-      "addressCountry": "DE"
+      "@type": [
+        "LegalService",
+        "Organization"
+      ],
+      "@id": "https://hagen-kollegen.de/#kanzlei",
+      "name": "HAGEN-KOLLEGEN Rechtsanwälte",
+      "alternateName": "HAGEN-KOLLEGEN",
+      "url": "https://hagen-kollegen.de/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://hagen-kollegen.de/#logo",
+        "url": "https://hagen-kollegen.de/assets/img/logo.svg",
+        "contentUrl": "https://hagen-kollegen.de/assets/img/logo.svg",
+        "caption": "HAGEN-KOLLEGEN Rechtsanwälte"
+      },
+      "image": "https://hagen-kollegen.de/assets/img/og-default.png",
+      "description": "Rechtsanwaltskanzlei in Ulm und Günzburg mit den Schwerpunkten Bau- und Architektenrecht, Verwaltungsrecht, Familienrecht, Mietrecht und Strafrecht.",
+      "telephone": "+49 731 67080",
+      "faxNumber": "+49 731 67079",
+      "email": "info@hagen-kollegen.de",
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "Frauengraben 12",
+          "postalCode": "89073",
+          "addressLocality": "Ulm",
+          "addressRegion": "Baden-Württemberg",
+          "addressCountry": "DE"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "Siedlungstraße 13",
+          "postalCode": "89312",
+          "addressLocality": "Günzburg",
+          "addressRegion": "Bayern",
+          "addressCountry": "DE"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Ulm"
+        },
+        {
+          "@type": "City",
+          "name": "Neu-Ulm"
+        },
+        {
+          "@type": "City",
+          "name": "Günzburg"
+        }
+      ],
+      "knowsLanguage": [
+        "de",
+        "en",
+        "fr"
+      ],
+      "knowsAbout": [
+        "Bau- und Architektenrecht",
+        "Verwaltungsrecht",
+        "Familienrecht",
+        "Mietrecht",
+        "Strafrecht"
+      ],
+      "employee": [
+        {
+          "@id": "https://hagen-kollegen.de/team/othmar-hagen.html#person"
+        },
+        {
+          "@id": "https://hagen-kollegen.de/team/peter-schneider.html#person"
+        },
+        {
+          "@id": "https://hagen-kollegen.de/team/sophia-hagen.html#person"
+        }
+      ]
     },
     {
-      "@type": "PostalAddress",
-      "streetAddress": "Siedlungstraße 13",
-      "postalCode": "89312",
-      "addressLocality": "Günzburg",
-      "addressRegion": "Bayern",
-      "addressCountry": "DE"
+      "@type": "WebSite",
+      "@id": "https://hagen-kollegen.de/#website",
+      "url": "https://hagen-kollegen.de/",
+      "name": "HAGEN-KOLLEGEN Rechtsanwälte",
+      "publisher": {
+        "@id": "https://hagen-kollegen.de/#kanzlei"
+      },
+      "inLanguage": "de-DE"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://hagen-kollegen.de/#webpage",
+      "url": "https://hagen-kollegen.de/",
+      "name": "Rechtsanwälte Ulm – HAGEN-KOLLEGEN | Bau- & Verwaltungsrecht",
+      "isPartOf": {
+        "@id": "https://hagen-kollegen.de/#website"
+      },
+      "about": {
+        "@id": "https://hagen-kollegen.de/#kanzlei"
+      },
+      "inLanguage": "de-DE",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hagen-kollegen.de/team/othmar-hagen.html#person",
+      "name": "Dr. Othmar Hagen",
+      "url": "https://hagen-kollegen.de/team/othmar-hagen.html",
+      "image": "https://hagen-kollegen.de/assets/img/team/othmar-hagen.webp",
+      "jobTitle": "Rechtsanwalt",
+      "worksFor": {
+        "@id": "https://hagen-kollegen.de/#kanzlei"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hagen-kollegen.de/team/peter-schneider.html#person",
+      "name": "Peter Schneider",
+      "url": "https://hagen-kollegen.de/team/peter-schneider.html",
+      "image": "https://hagen-kollegen.de/assets/img/team/peter-schneider.webp",
+      "jobTitle": "Rechtsanwalt",
+      "worksFor": {
+        "@id": "https://hagen-kollegen.de/#kanzlei"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hagen-kollegen.de/team/sophia-hagen.html#person",
+      "name": "Sophia Hagen",
+      "url": "https://hagen-kollegen.de/team/sophia-hagen.html",
+      "image": "https://hagen-kollegen.de/assets/img/team/sophia-hagen.webp",
+      "jobTitle": "Rechtsanwältin",
+      "worksFor": {
+        "@id": "https://hagen-kollegen.de/#kanzlei"
+      }
     }
-  ],
-  "areaServed": [
-    "Ulm",
-    "Neu-Ulm",
-    "Günzburg"
-  ],
-  "knowsLanguage": [
-    "de",
-    "en",
-    "fr"
   ]
 }
 </script>

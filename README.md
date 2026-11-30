@@ -23,6 +23,7 @@ tracking.
 | [`docs/07-anschreiben.md`](docs/07-anschreiben.md) | **DE** | Outreach e-mail, ready to send |
 | [`docs/08-qa.md`](docs/08-qa.md) | EN | Test matrix and measured results |
 | [`docs/09-seo-aeo-geo-llmo.md`](docs/09-seo-aeo-geo-llmo.md) | EN | SEO vs AEO vs GEO vs LLMO: current state, audit, change plan |
+| [`docs/10-search-visibility-implementation.md`](docs/10-search-visibility-implementation.md) | EN | P0 implementation: entity graph, answer blocks, robots, intake, QA |
 | [`docs/legal-checklist.md`](docs/legal-checklist.md) | **DE** | Sign-off checklist for the firm before go-live |
 | [`research/`](research/) | – | Byte-for-byte snapshot of the old site + evidence |
 

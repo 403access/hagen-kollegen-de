@@ -65,6 +65,7 @@
         "E-Mail: " + value("email"),
         "Telefon: " + (value("phone") || "–"),
         "Rechtsgebiet: " + (value("area") || "–"),
+        "Aufmerksam geworden: " + (value("source") || "–"),
         "",
         value("message"),
         "",

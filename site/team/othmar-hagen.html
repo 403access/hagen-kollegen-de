@@ -28,25 +28,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Startseite",
-      "item": "https://hagen-kollegen.de/"
+      "@type": "WebPage",
+      "@id": "https://hagen-kollegen.de/team/othmar-hagen.html#webpage",
+      "url": "https://hagen-kollegen.de/team/othmar-hagen.html",
+      "name": "Dr. Othmar Hagen – Fachanwalt für Bau- und Architektenrecht",
+      "isPartOf": {
+        "@id": "https://hagen-kollegen.de/#website"
+      },
+      "about": {
+        "@id": "https://hagen-kollegen.de/team/othmar-hagen.html#person"
+      },
+      "inLanguage": "de-DE",
+      "dateModified": "2026-11-30",
+      "breadcrumb": {
+        "@id": "https://hagen-kollegen.de/team/othmar-hagen.html#breadcrumb"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Team",
-      "item": "https://hagen-kollegen.de/team.html"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
+      "@type": "Person",
+      "@id": "https://hagen-kollegen.de/team/othmar-hagen.html#person",
       "name": "Dr. Othmar Hagen",
-      "item": "https://hagen-kollegen.de/team/othmar-hagen.html"
+      "url": "https://hagen-kollegen.de/team/othmar-hagen.html",
+      "image": "https://hagen-kollegen.de/assets/img/team/othmar-hagen.webp",
+      "jobTitle": "Rechtsanwalt",
+      "worksFor": {
+        "@id": "https://hagen-kollegen.de/#kanzlei"
+      },
+      "knowsAbout": [
+        "Bau- und Architektenrecht",
+        "Verwaltungsrecht",
+        "Immobilienrecht",
+        "Grundrechtsschutz",
+        "Staatshaftungsrecht"
+      ],
+      "knowsLanguage": [
+        "de",
+        "en",
+        "fr"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Fachanwalt für Bau- und Architektenrecht"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Fachanwalt für Verwaltungsrecht"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hagen-kollegen.de/team/othmar-hagen.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://hagen-kollegen.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Team",
+          "item": "https://hagen-kollegen.de/team.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dr. Othmar Hagen",
+          "item": "https://hagen-kollegen.de/team/othmar-hagen.html"
+        }
+      ]
     }
   ]
 }
